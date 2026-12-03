@@ -289,7 +289,17 @@ export default function AppShell(props: ParentProps) {
         <div class="border-t border-white/10">
           <div class="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/35 sm:flex-row">
             <span>© 2026 Acierto UNAM. Todos los derechos reservados.</span>
-            <span>Ciudad de México · Precios en MXN</span>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <span>Ciudad de México · Precios en MXN</span>
+              <Show when={import.meta.env.DEV}>
+                <a
+                  href="/dev/motores"
+                  class="text-white/25 transition hover:text-gold"
+                >
+                  Laboratorio de motores
+                </a>
+              </Show>
+            </div>
           </div>
         </div>
       </footer>

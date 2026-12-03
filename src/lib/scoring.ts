@@ -1,5 +1,5 @@
+import { ALL_LESSONS } from '../data/curriculum';
 import { DIAGNOSTIC_QUESTIONS } from '../data/diagnostic';
-import { LESSONS } from '../data/lessons';
 import type { SubjectId } from './catalog';
 import { DIAGNOSTIC_DISTRIBUTION } from './catalog';
 import type { PracticeQuestion } from '../types/content';
@@ -96,7 +96,7 @@ function addPractice(question: PracticeQuestion) {
   });
 }
 
-for (const lesson of LESSONS) {
+for (const lesson of ALL_LESSONS) {
   for (const question of lesson.practice) addPractice(question);
   addPractice(lesson.challenge);
 }

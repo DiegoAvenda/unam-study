@@ -1,4 +1,5 @@
 import type { SubjectId } from '../lib/catalog';
+import type { LessonScreen } from './interactives';
 
 export interface DiagnosticQuestion {
   id: string;
@@ -57,4 +58,10 @@ export interface Lesson {
   guided: GuidedStep[];
   practice: PracticeQuestion[];
   challenge: ChallengeQuestion;
+  /**
+   * Actividades interactivas opcionales (motores de Español, Matemáticas,
+   * Literatura, Historia, Geografía, etc.). Si no se definen, la lección
+   * conserva el flujo guiado, práctica y reto.
+   */
+  screens?: LessonScreen[];
 }

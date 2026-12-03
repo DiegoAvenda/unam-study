@@ -1,6 +1,6 @@
 import { query } from '@solidjs/router';
 
-import { getLesson } from '../data/lessons';
+import { getLesson } from '../data/curriculum';
 import { clampAnswers, evaluateDiagnostic, findQuestionById } from '../lib/scoring';
 import type { GuestPayload, ProgressDTO } from '../types/app';
 import { readCurrentUser } from '../server/auth';

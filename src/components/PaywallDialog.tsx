@@ -175,11 +175,6 @@ export default function PaywallDialog(props: PaywallDialogProps) {
     navigate('/ruta');
   }
 
-  function goToLesson() {
-    props.onClose();
-    navigate('/leccion/mate-u1-l3');
-  }
-
   const expiryLabel = createMemo(() => {
     const current = intent();
     if (!current) return '';
@@ -220,7 +215,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
           </h2>
           <p class="mt-2 max-w-lg text-sm leading-6 text-white/70">
             {props.reason ??
-              'Las lecciones 3 a 6, todas las materias y el entrenador de errores completo están incluidos en un solo pago.'}
+              'Todo el currículo de Matemáticas y Español, las demás materias y el entrenador de errores completo están incluidos en un solo pago.'}
           </p>
           <div class="mt-5 flex flex-wrap items-end gap-2">
             <span class="font-display text-4xl font-extrabold text-gold">
@@ -244,7 +239,8 @@ export default function PaywallDialog(props: PaywallDialogProps) {
                   Tu Pase de Convocatoria ya está activo
                 </p>
                 <p class="mt-1 text-xs leading-5 text-emerald-800">
-                  Tienes acceso a las seis lecciones y a todas las materias.
+                  Tienes acceso a todo el currículo de Matemáticas y Español, y
+                  a las demás materias.
                 </p>
                 <button type="button" class="btn-primary btn-sm mt-3" onClick={goToRoute}>
                   Ir a mi ruta
@@ -277,7 +273,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
             <ul class="mb-5 grid gap-2 text-xs text-slate-600 sm:grid-cols-2">
               <li class="flex items-center gap-2">
                 <IconCheck size={14} class="text-emerald-600" />
-                6 lecciones de Matemáticas
+                Lecciones de Matemáticas y Español
               </li>
               <li class="flex items-center gap-2">
                 <IconCheck size={14} class="text-emerald-600" />
@@ -544,7 +540,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
               </button>
               <p class="mt-2 text-center text-[10px] leading-4 text-slate-400">
                 Este botón actualiza tu plan a “Pase de Convocatoria” en MongoDB
-                para que puedas probar las lecciones 3 a 6 de inmediato.
+                para que puedas probar todo el currículo de inmediato.
               </p>
             </div>
           </div>
@@ -560,8 +556,9 @@ export default function PaywallDialog(props: PaywallDialogProps) {
             ¡Tu Pase de Convocatoria está activo!
           </h2>
           <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
-            Se actualizó tu plan en MongoDB. Ya puedes entrar a las lecciones 3
-            a 6 y a todas las materias de tu ruta.
+            Se actualizó tu plan en MongoDB. Ya puedes entrar a todo el
+            currículo de Matemáticas y Español, y a las demás materias de tu
+            ruta.
           </p>
           <div class="mx-auto mt-5 max-w-sm rounded-2xl border border-gold/25 bg-gold-50 p-4 text-left">
             <p class="text-xs font-bold uppercase tracking-wide text-gold-600">
@@ -570,7 +567,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
             <ul class="mt-2 space-y-1.5 text-xs text-slate-700">
               <li class="flex items-center gap-2">
                 <IconCheck size={13} class="text-emerald-600" />
-                Lecciones 3 a 6 de Matemáticas
+                Lecciones de Matemáticas y Español
               </li>
               <li class="flex items-center gap-2">
                 <IconCheck size={13} class="text-emerald-600" />
@@ -583,11 +580,15 @@ export default function PaywallDialog(props: PaywallDialogProps) {
             </ul>
           </div>
           <div class="mt-6 grid gap-2 sm:grid-cols-2">
-            <button type="button" class="btn-primary" onClick={goToLesson}>
-              Empezar lección 3
+            <button type="button" class="btn-primary" onClick={goToRoute}>
+              Explorar mi ruta
             </button>
-            <button type="button" class="btn-outline" onClick={goToRoute}>
-              Ir a mi ruta
+            <button
+              type="button"
+              class="btn-outline"
+              onClick={() => props.onClose()}
+            >
+              Cerrar
             </button>
           </div>
         </div>

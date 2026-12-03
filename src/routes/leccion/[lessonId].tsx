@@ -20,8 +20,12 @@ import {
   addGuestMistake,
   readGuestLessons,
 } from '../../lib/guest';
-import { getLesson, LESSONS } from '../../data/lessons';
-import { formatMXN, type SubjectId } from '../../lib/catalog';
+import {
+  getLesson,
+  getNextLesson,
+  getSubjectLessons,
+} from '../../data/curriculum';
+import { formatMXN, SUBJECTS, type SubjectId } from '../../lib/catalog';
 import type { PublicUser } from '../../types/app';
 import QuestionCard from '../../components/QuestionCard';
 import MathText from '../../components/MathText';
@@ -30,6 +34,7 @@ import ExponentVisualizer from '../../components/ExponentVisualizer';
 import AreaModelVisualizer from '../../components/AreaModelVisualizer';
 import AuthPromptDialog from '../../components/AuthPromptDialog';
 import PaywallDialog from '../../components/PaywallDialog';
+import LessonScreenDeck from '../../components/interactives/LessonScreenDeck';
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -111,6 +116,16 @@ function LessonView(props: LessonViewProps) {
   const locked = createMemo(
     () => !lesson().free && !isPaid() && !props.completed,
   );
+  const subjectLessons = createMemo(() =>
+    getSubjectLessons(lesson().subject),
+  );
+  const subjectName = createMemo(() => SUBJECTS[lesson().subject].name);
+  const subjectPosition = createMemo(() => {
+    const index = subjectLessons().findIndex(
+      (entry) => entry.id === lesson().id,
+    );
+    return index >= 0 ? index + 1 : lesson().order;
+  });
 
   const [stage, setStage] = createSignal(1);
   const [guidedIndex, setGuidedIndex] = createSignal(0);
@@ -136,6 +151,7 @@ function LessonView(props: LessonViewProps) {
     () => lesson().practice[practiceIndex()],
   );
   const challenge = createMemo(() => lesson().challenge);
+  const interactiveScreens = createMemo(() => lesson().screens ?? []);
 
   const guidedCorrect = createMemo(
     () =>
@@ -281,7 +297,7 @@ function LessonView(props: LessonViewProps) {
   }
 
   function nextLesson() {
-    const next = LESSONS.find((item) => item.order === lesson().order + 1);
+    const next = getNextLesson(lesson());
     if (next) navigate(`/leccion/${next.id}`);
     else navigate('/ruta');
   }
@@ -322,14 +338,14 @@ function LessonView(props: LessonViewProps) {
             {lesson().title}
           </h1>
           <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
-            Esta es la lección {lesson().order} de 6. Forma parte del Pase de
-            Convocatoria UNAM por {formatMXN(699)} MXN, con acceso hasta el día
-            de tu examen.
+            Esta es la lección {subjectPosition()} de {subjectLessons().length}{' '}
+            de {subjectName()}. Forma parte del Pase de Convocatoria UNAM por{' '}
+            {formatMXN(699)} MXN, con acceso hasta el día de tu examen.
           </p>
           <div class="mx-auto mt-5 grid max-w-sm gap-2 text-left text-xs text-slate-600">
             <span class="flex items-center gap-2">
-              <IconCheck size={14} class="text-emerald-600" /> Las 6 lecciones
-              de Matemáticas
+              <IconCheck size={14} class="text-emerald-600" /> Las{' '}
+              {subjectLessons().length} lecciones de {subjectName()}
             </span>
             <span class="flex items-center gap-2">
               <IconCheck size={14} class="text-emerald-600" /> Todas las materias
@@ -361,7 +377,8 @@ function LessonView(props: LessonViewProps) {
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-gold-600">
-                  Lección {lesson().order} de {LESSONS.length} · Unidad 1
+                  Lección {subjectPosition()} de {subjectLessons().length} ·{' '}
+                  {lesson().unit}
                 </p>
                 <h1 class="mt-1 font-display text-xl font-extrabold text-navy sm:text-2xl">
                   {lesson().title}
@@ -469,11 +486,14 @@ function LessonView(props: LessonViewProps) {
                 </button>
               </div>
               <h2 class="mt-2 font-display text-lg font-bold text-navy">
-                Primero, míralo con tus ojos
+                {lesson().visual === 'concept'
+                  ? 'Primero, entiende la idea clave'
+                  : 'Primero, míralo con tus ojos'}
               </h2>
               <p class="mt-1 text-sm leading-6 text-slate-600">
-                Mueve los controles y observa cómo se comporta la expresión.
-                No necesitas memorizar nada todavía: busca el patrón.
+                {lesson().visual === 'concept'
+                  ? 'Lee el concepto, revisa los objetivos y avanza cuando tengas clara la idea. No necesitas memorizar nada todavía: busca el patrón.'
+                  : 'Mueve los controles y observa cómo se comporta la expresión. No necesitas memorizar nada todavía: busca el patrón.'}
               </p>
 
               <ul class="mt-4 grid gap-2 sm:grid-cols-3">
@@ -546,7 +566,9 @@ function LessonView(props: LessonViewProps) {
                 class="btn-primary mt-5 w-full"
                 onClick={() => goStage(2)}
               >
-                Entendido, construyamos la regla
+                {lesson().visual === 'concept'
+                  ? 'Entendido, construyamos la idea'
+                  : 'Entendido, construyamos la regla'}
                 <IconArrowRight size={17} />
               </button>
             </section>
@@ -654,6 +676,17 @@ function LessonView(props: LessonViewProps) {
                 </div>
               </section>
             )}
+          </Show>
+
+          <Show when={stage() === 3 && interactiveScreens().length > 0}>
+            <div class="mb-5">
+              <LessonScreenDeck
+                screens={interactiveScreens()}
+                onAllComplete={
+                  practiceQuestion() ? undefined : () => goStage(4)
+                }
+              />
+            </div>
           </Show>
 
           <Show when={stage() === 3 && practiceQuestion()}>
@@ -824,7 +857,7 @@ function LessonView(props: LessonViewProps) {
         open={paywallOpen()}
         onClose={() => setPaywallOpen(false)}
         onUnlocked={() => setPaywallOpen(false)}
-        reason={`La lección ${lesson().order} forma parte del Pase de Convocatoria UNAM. Al activarlo desbloqueas las seis lecciones y todas las materias.`}
+        reason={`La lección ${subjectPosition()} de ${subjectName()} forma parte del Pase de Convocatoria UNAM. Al activarlo desbloqueas todo el currículo y las demás materias.`}
       />
 
       <AuthPromptDialog

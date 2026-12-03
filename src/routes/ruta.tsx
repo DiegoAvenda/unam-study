@@ -21,21 +21,22 @@ import {
   getArea,
 } from '../lib/catalog';
 import { heatLabel, heatLevel } from '../lib/scoring';
-import { LESSONS } from '../data/lessons';
+import {
+  getSubjectLessons,
+  getSubjectUnits,
+} from '../data/curriculum';
+import type { CurriculumLesson } from '../types/curriculum';
 import type { PublicUser } from '../types/app';
 import PageLoader from '../components/PageLoader';
 import PaywallDialog from '../components/PaywallDialog';
 import Heatmap from '../components/Heatmap';
 import ScoreGauge from '../components/ScoreGauge';
+import LessonRow from '../components/LessonRow';
 import {
   IconArrowRight,
   IconBrain,
   IconChart,
-  IconCheck,
-  IconClock,
   IconGraduation,
-  IconLock,
-  IconPlay,
   IconSparkles,
   IconTarget,
 } from '../components/Icons';
@@ -94,12 +95,20 @@ function Dashboard(props: { user: PublicUser }) {
   });
 
   const [paywallOpen, setPaywallOpen] = createSignal(false);
-  const mathLessons = createMemo(() =>
-    LESSONS.filter((lesson) => lesson.unit.startsWith('Unidad 1')),
+  const mathLessons = createMemo(() => getSubjectLessons('matematicas'));
+  const mathUnits = createMemo(() => getSubjectUnits('matematicas'));
+  const espanolLessons = createMemo(() => getSubjectLessons('espanol'));
+  const espanolUnits = createMemo(() => getSubjectUnits('espanol'));
+
+  const mathDone = createMemo(
+    () => mathLessons().filter((lesson) => completed().has(lesson.id)).length,
+  );
+  const espanolDone = createMemo(
+    () => espanolLessons().filter((lesson) => completed().has(lesson.id)).length,
   );
 
-  function openLesson(lesson: (typeof LESSONS)[number]) {
-    const locked = !lesson.free && !isPaid();
+  function openLesson(lesson: CurriculumLesson) {
+    const locked = !lesson.free && !isPaid() && !completed().has(lesson.id);
     if (locked) {
       setPaywallOpen(true);
       return;
@@ -264,6 +273,15 @@ function Dashboard(props: { user: PublicUser }) {
               const count = createMemo(
                 () => AREA_DISTRIBUTION[user().targetArea][subjectId] ?? 0,
               );
+              const subjectLessons = createMemo(() =>
+                getSubjectLessons(subjectId),
+              );
+              const subjectDone = createMemo(
+                () =>
+                  subjectLessons().filter((lesson) =>
+                    completed().has(lesson.id),
+                  ).length,
+              );
               const breakdown = createMemo(
                 () => diagnostic()?.subjectBreakdown[subjectId] ?? null,
               );
@@ -315,13 +333,18 @@ function Dashboard(props: { user: PublicUser }) {
                       </span>
                     </Show>
                   </div>
-                  <Show when={subjectId === 'matematicas'}>
-                    <a
-                      href="#unidad-matematicas"
-                      class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-navy hover:underline"
-                    >
-                      Ir a las lecciones <IconArrowRight size={12} />
-                    </a>
+                  <Show when={subjectLessons().length > 0}>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[10px] font-semibold text-slate-500">
+                        {subjectDone()} de {subjectLessons().length} lecciones
+                      </span>
+                      <a
+                        href={`#unidad-${subjectId}`}
+                        class="inline-flex items-center gap-1 text-[11px] font-bold text-navy hover:underline"
+                      >
+                        Ir a las lecciones <IconArrowRight size={12} />
+                      </a>
+                    </div>
                   </Show>
                 </article>
               );
@@ -334,108 +357,144 @@ function Dashboard(props: { user: PublicUser }) {
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p class="section-eyebrow">
-              <IconGraduation size={13} /> Unidad 1 · Álgebra y Ecuaciones
+              <IconGraduation size={13} /> Currículo de Matemáticas
             </p>
             <h2 class="font-display text-xl font-bold text-navy">
-              Matemáticas: 6 lecciones
+              Matemáticas: {mathLessons().length} lecciones
             </h2>
             <p class="text-xs text-slate-500">
-              Las lecciones 1 y 2 son gratis. Las lecciones 3 a 6 se
-              desbloquean con el Pase de Convocatoria.
+              Las lecciones 1.1 y 1.2 son gratis. El resto se desbloquea con el
+              Pase de Convocatoria.
             </p>
           </div>
           <span class="badge-gold">
-            {completed().size} de {mathLessons().length} completadas
+            {mathDone()} de {mathLessons().length} completadas
           </span>
         </div>
 
-        <div class="space-y-2">
-          <For each={mathLessons()}>
-            {(lesson) => {
-              const done = createMemo(() => completed().has(lesson.id));
-              const locked = createMemo(() => !lesson.free && !isPaid());
+        <div class="space-y-5">
+          <For each={mathUnits()}>
+            {(unit) => {
+              const unitDone = createMemo(
+                () =>
+                  unit.lessons.filter((lesson) => completed().has(lesson.id))
+                    .length,
+              );
 
               return (
-                <article
-                  class={[
-                    'flex flex-col gap-3 rounded-2xl border p-4 transition sm:flex-row sm:items-center sm:justify-between',
-                    done()
-                      ? 'border-emerald-200 bg-emerald-50/60'
-                      : locked()
-                        ? 'border-amber-200/70 bg-amber-50/40'
-                        : 'border-slate-200 bg-white hover:shadow-card',
-                  ]}
-                >
-                  <div class="flex min-w-0 items-start gap-3">
-                    <span
-                      class={[
-                        'mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold',
-                        done()
-                          ? 'bg-emerald-600 text-white'
-                          : locked()
-                            ? 'bg-amber-100 text-amber-700'
-                            : 'bg-navy text-white',
-                      ]}
-                    >
-                      {done() ? <IconCheck size={16} /> : locked() ? <IconLock size={16} /> : lesson.order}
+                <div>
+                  <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <p class="section-eyebrow">
+                      <IconGraduation size={13} /> {unit.title}
+                    </p>
+                    <span class="text-[10px] font-semibold text-slate-400">
+                      {unitDone()} de {unit.lessons.length}
                     </span>
-                    <div class="min-w-0">
-                      <h3 class="text-sm font-bold text-slate-800 sm:text-base">
-                        {lesson.title}
-                      </h3>
-                      <p class="text-[11px] leading-5 text-slate-500">
-                        {lesson.subtitle}
-                      </p>
-                      <div class="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
-                        <span class="inline-flex items-center gap-1">
-                          <IconClock size={11} /> {lesson.minutes} min
-                        </span>
-                        <span>·</span>
-                        <span>{lesson.xp} XP</span>
-                        <Show when={lesson.free}>
-                          <span class="badge-green">Gratis</span>
-                        </Show>
-                      </div>
-                    </div>
                   </div>
+                  <p class="mb-2 text-xs leading-5 text-slate-500">
+                    {unit.description}
+                  </p>
+                  <div class="space-y-2">
+                    <For each={unit.lessons}>
+                      {(lesson) => {
+                        const done = createMemo(() =>
+                          completed().has(lesson.id),
+                        );
+                        const locked = createMemo(
+                          () => !lesson.free && !isPaid() && !done(),
+                        );
 
-                  <div class="flex shrink-0 items-center gap-2">
-                    <Show when={locked()}>
-                      <span class="text-[10px] font-bold text-amber-700">
-                        Requiere pase
-                      </span>
-                    </Show>
-                    <button
-                      type="button"
-                      class={locked() ? 'btn-outline btn-sm' : 'btn-primary btn-sm'}
-                      onClick={() => openLesson(lesson)}
-                    >
-                      {locked() ? (
-                        <>
-                          <IconLock size={14} /> Desbloquear
-                        </>
-                      ) : done() ? (
-                        <>
-                          <IconPlay size={14} /> Repasar
-                        </>
-                      ) : (
-                        <>
-                          <IconPlay size={14} /> {lesson.free ? 'Empezar' : 'Continuar'}
-                        </>
-                      )}
-                    </button>
+                        return (
+                          <LessonRow
+                            lesson={lesson}
+                            done={done()}
+                            locked={locked()}
+                            onOpen={() => openLesson(lesson)}
+                          />
+                        );
+                      }}
+                    </For>
                   </div>
-                </article>
+                </div>
+              );
+            }}
+          </For>
+        </div>
+      </section>
+
+      <section id="unidad-espanol" class="mt-10 scroll-mt-24">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="section-eyebrow">
+              <IconGraduation size={13} /> Currículo de Español
+            </p>
+            <h2 class="font-display text-xl font-bold text-navy">
+              Español: 12 lecciones
+            </h2>
+            <p class="text-xs text-slate-500">
+              Las lecciones 1.1 y 1.2 son gratis. El resto se desbloquea con el
+              Pase de Convocatoria.
+            </p>
+          </div>
+          <span class="badge-gold">
+            {espanolDone()} de {espanolLessons().length} completadas
+          </span>
+        </div>
+
+        <div class="space-y-5">
+          <For each={espanolUnits()}>
+            {(unit) => {
+              const unitDone = createMemo(
+                () =>
+                  unit.lessons.filter((lesson) => completed().has(lesson.id))
+                    .length,
+              );
+
+              return (
+                <div>
+                  <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <p class="section-eyebrow">
+                      <IconGraduation size={13} /> {unit.title}
+                    </p>
+                    <span class="text-[10px] font-semibold text-slate-400">
+                      {unitDone()} de {unit.lessons.length}
+                    </span>
+                  </div>
+                  <p class="mb-2 text-xs leading-5 text-slate-500">
+                    {unit.description}
+                  </p>
+                  <div class="space-y-2">
+                    <For each={unit.lessons}>
+                      {(lesson) => {
+                        const done = createMemo(() =>
+                          completed().has(lesson.id),
+                        );
+                        const locked = createMemo(
+                          () => !lesson.free && !isPaid() && !done(),
+                        );
+
+                        return (
+                          <LessonRow
+                            lesson={lesson}
+                            done={done()}
+                            locked={locked()}
+                            onOpen={() => openLesson(lesson)}
+                          />
+                        );
+                      }}
+                    </For>
+                  </div>
+                </div>
               );
             }}
           </For>
         </div>
 
         <Show when={!isPaid()}>
-          <div class="mt-4 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="mt-5 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p class="text-sm font-bold text-navy">
-                Desbloquea las 6 lecciones y todas las materias
+                Desbloquea Matemáticas, Español y todas las materias
               </p>
               <p class="mt-0.5 text-xs leading-5 text-slate-600">
                 Pase de Convocatoria UNAM por {formatMXN(699)} MXN, pago único
@@ -457,7 +516,7 @@ function Dashboard(props: { user: PublicUser }) {
         open={paywallOpen()}
         onClose={() => setPaywallOpen(false)}
         onUnlocked={() => setPaywallOpen(false)}
-        reason="Con el Pase de Convocatoria desbloqueas las lecciones 3 a 6 de Matemáticas, todas las materias del examen y el entrenador de errores completo."
+        reason="Con el Pase de Convocatoria desbloqueas todo el currículo de Matemáticas y Español, las demás materias del examen y el entrenador de errores completo."
       />
     </main>
   );

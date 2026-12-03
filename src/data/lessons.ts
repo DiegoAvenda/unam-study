@@ -1,4 +1,10 @@
 import type { Lesson } from '../types/content';
+import {
+  item,
+  sorterScreen,
+  t,
+  textScreen,
+} from './subjects/math-shared';
 
 /**
  * Unidad 1 de Matemáticas: Álgebra y Ecuaciones.
@@ -366,29 +372,35 @@ export const LESSONS: Lesson[] = [
   {
     id: 'mate-u1-l3',
     order: 3,
-    title: 'Ecuaciones de primer grado y despejes',
-    subtitle: 'Mantén la balanza equilibrada y aísla la incógnita.',
+    title: 'Ecuaciones de primer grado y despejes con fracciones',
+    subtitle:
+      'Elimina denominadores, distribuye signos y resuelve problemas de edades y mezclas.',
     unit: 'Unidad 1 · Álgebra y Ecuaciones',
-    minutes: 13,
-    xp: 60,
+    minutes: 16,
+    xp: 70,
     free: false,
     visual: 'concept',
     objectives: [
       'Resolver ecuaciones lineales con una incógnita.',
-      'Aplicar la propiedad distributiva antes de despejar.',
-      'Comprobar la solución sustituyéndola en la ecuación original.',
+      'Eliminar denominadores multiplicando por el mínimo común múltiplo.',
+      'Distribuir correctamente signos negativos y comprobar la solución.',
+      'Plantear problemas UNAM de edades y mezclas.',
     ],
     concept: {
       title: 'La ecuación es una balanza',
-      body: 'Lo que se hace de un lado de la igualdad debe hacerse del otro. El objetivo es dejar sola a la incógnita: primero elimina sumas y restas, después multiplicaciones y divisiones.',
+      body: 'Lo que se hace de un lado de la igualdad debe hacerse del otro. Si hay fracciones, multiplica toda la ecuación por el mínimo común múltiplo para eliminar denominadores. Si hay un signo negativo antes de un paréntesis, distribúyelo a cada término: −(2x − 5) = −2x + 5.',
       examples: [
         {
           tex: String.raw`3x+2=11 \;\Rightarrow\; 3x=9 \;\Rightarrow\; x=3`,
           caption: 'Resta 2 en ambos lados y luego divide entre 3.',
         },
         {
-          tex: String.raw`\frac{x}{4}+5=9 \;\Rightarrow\; \frac{x}{4}=4 \;\Rightarrow\; x=16`,
-          caption: 'Resta 5 y multiplica por 4 en ambos lados.',
+          tex: String.raw`\frac{x}{2}+\frac{x}{3}=5 \;\Rightarrow\; 3x+2x=30 \;\Rightarrow\; x=6`,
+          caption: 'Multiplica toda la ecuación por el MCM 6.',
+        },
+        {
+          tex: String.raw`-(2x-5)=9 \;\Rightarrow\; -2x+5=9 \;\Rightarrow\; x=-2`,
+          caption: 'El signo negativo cambia el signo de ambos términos del paréntesis.',
         },
       ],
     },
@@ -445,6 +457,42 @@ export const LESSONS: Lesson[] = [
           'Multiplicaste por 5 antes de eliminar el −2. Primero x/5 = 5.',
           'Restaste 2 de 3 y luego dividiste entre 5. Al despejar, el −2 pasa sumando.',
           'Multiplicaste 3 por 5, pero falta considerar el −2: x/5 = 3 + 2 = 5.',
+        ],
+      },
+      {
+        id: 'l3-g4',
+        title: 'Paso 4 · Elimina denominadores con el MCM',
+        prompt: String.raw`Al resolver $\frac{x}{2}+\frac{x}{3}=5$, ¿qué ecuación se obtiene al multiplicar todo por el MCM 6?`,
+        chips: [
+          String.raw`$3x+2x=30$`,
+          String.raw`$2x+3x=30$`,
+          String.raw`$x+x=30$`,
+          String.raw`$5x=5$`,
+        ],
+        correctChip: 0,
+        chipFeedback: [
+          '¡Correcto! 6·(x/2) = 3x y 6·(x/3) = 2x; el lado derecho es 6·5 = 30.',
+          'Multiplicaste cada denominador por el término equivocado: x/2 se convierte en 3x y x/3 en 2x.',
+          'Olvidaste multiplicar cada fracción por 6; no desaparecen los coeficientes.',
+          'El 6 también debe multiplicar al 5 del otro lado: el resultado es 3x + 2x = 30.',
+        ],
+      },
+      {
+        id: 'l3-g5',
+        title: 'Paso 5 · Distribuye el signo negativo',
+        prompt: String.raw`Simplifica $-(2x-5)$.`,
+        chips: [
+          String.raw`$-2x+5$`,
+          String.raw`$-2x-5$`,
+          String.raw`$2x+5$`,
+          String.raw`$2x-5$`,
+        ],
+        correctChip: 0,
+        chipFeedback: [
+          '¡Correcto! El menos cambia el signo de 2x y también el de −5: queda −2x + 5.',
+          'Solo cambiaste el signo del primer término. El −5 también cambia a +5.',
+          'El signo negativo no desaparece: el primer término queda −2x.',
+          'No distribuiste el signo negativo: ambos términos deben cambiar de signo.',
         ],
       },
     ],
@@ -509,9 +557,262 @@ export const LESSONS: Lesson[] = [
         ],
         explanation: '3x/2 = 9 → 3x = 18 → x = 6.',
       },
+      {
+        id: 'l3-p4',
+        subject: 'matematicas',
+        topic: 'Ecuaciones con fracciones',
+        prompt: String.raw`Resuelve $\frac{x}{3}-\frac{x}{6}=2$.`,
+        options: ['12', '6', '4', '24'],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! Multiplica por 6: 2x − x = 12; entonces x = 12.',
+          'Si obtuviste 6, multiplicaste el lado derecho por 3 en lugar de 6. Con el MCM 6 queda 2x − x = 12.',
+          'Si obtuviste 4, probablemente multiplicaste solo una fracción o dividiste el 12 entre 3. El MCM elimina ambos denominadores.',
+          'Si obtuviste 24, multiplicaste de más el lado derecho. El resultado de 6·2 es 12, no 24.',
+        ],
+        explanation:
+          'El MCM de 3 y 6 es 6: 6(x/3) − 6(x/6) = 6(2) → 2x − x = 12 → x = 12.',
+      },
+      {
+        id: 'l3-p5',
+        subject: 'matematicas',
+        topic: 'Problemas de edades',
+        prompt:
+          'La edad de Ana es el doble de la de Beto. Dentro de 5 años, la suma de sus edades será 40. ¿Cuántos años tiene Beto?',
+        options: ['10', '15', '20', '5'],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! Si Beto tiene x, Ana tiene 2x. Dentro de 5 años: (x+5)+(2x+5)=40 → 3x+10=40 → x=10.',
+          'Si obtuviste 15, resolviste 3x = 45 y olvidaste que la suma incluye dos veces el +5: 3x + 10 = 40.',
+          '20 es la edad actual de Ana, no la de Beto. Beto tiene x = 10.',
+          'Si obtuviste 5, probablemente planteaste 3x = 15. La suma dentro de 5 años agrega 10, no 5.',
+        ],
+        explanation:
+          'Beto = x, Ana = 2x. Dentro de 5 años: x+5+2x+5=40 → 3x=30 → x=10.',
+      },
+      {
+        id: 'l3-p6',
+        subject: 'matematicas',
+        topic: 'Problemas de mezclas',
+        prompt:
+          '¿Cuántos litros de una solución al 20% se deben mezclar con 30 L de una solución al 10% para obtener 50 L al 14%?',
+        options: ['20', '10', '30', '25'],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! x + 30 = 50 → x = 20. Alcohol: 0.20(20)+0.10(30)=4+3=7, que es 14% de 50.',
+          'Si x = 10, el total sería 40 L, no 50. La ecuación de volumen exige x = 20.',
+          '30 L es el volumen de la solución al 10%, no el de la solución al 20%.',
+          'Si x = 25, el total sería 55 L y el porcentaje final no sería 14%.',
+        ],
+        explanation:
+          'Volumen: x+30=50 → x=20. Comprobación: 0.20(20)+0.10(30)=7 y 0.14(50)=7.',
+      },
+    ],
+    screens: [
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l3-s1',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · MCM y fracciones',
+        instruction:
+          'Toca los tres términos que resultan después de multiplicar por el MCM 6.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Ese término no es el equivalente correcto al multiplicar por 6. Revisa cada fracción y también el lado derecho.',
+        successExplanation:
+          '¡Correcto! Al multiplicar x/2 por 6 se obtiene 3x; al multiplicar x/3 por 6 se obtiene 2x; y 5 por 6 es 30. La ecuación queda 3x + 2x = 30.',
+        tokens: [
+          t('t1', 'Para'),
+          t('t2', 'resolver'),
+          t('t3', 'x/2'),
+          t('t4', '+'),
+          t('t5', 'x/3'),
+          t('t6', '='),
+          t('t7', '5'),
+          t('t8', ','),
+          t('t9', 'el'),
+          t('t10', 'MCM'),
+          t('t11', 'de'),
+          t('t12', '2'),
+          t('t13', 'y'),
+          t('t14', '3'),
+          t('t15', 'es'),
+          t('t16', '6'),
+          t('t17', '.'),
+          t('t18', 'Al'),
+          t('t19', 'multiplicar'),
+          t('t20', 'toda'),
+          t('t21', 'la'),
+          t('t22', 'ecuación'),
+          t('t23', 'por'),
+          t('t24', '6'),
+          t('t25', 'se'),
+          t('t26', 'obtiene'),
+          t('t27', '3x', true),
+          t('t28', '+'),
+          t('t29', '2x', true),
+          t('t30', '='),
+          t('t31', '30', true),
+          t('t32', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l3-s2',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Despejes y signos',
+        instruction:
+          'Clasifica cada procedimiento según sea correcto o contenga un error típico.',
+        successExplanation:
+          '¡Excelente! Al distribuir un negativo cambian los signos de todos los términos; al eliminar denominadores se multiplica cada fracción por el MCM correcto.',
+        buckets: [
+          {
+            id: 'b1',
+            title: 'Procedimiento correcto',
+            subtitle: 'Respeta signos y MCM',
+          },
+          {
+            id: 'b2',
+            title: 'Error típico',
+            subtitle: 'Signo o denominador mal aplicado',
+          },
+        ],
+        items: [
+          item(
+            'i1',
+            '−(2x − 5) = −2x + 5',
+            'b1',
+            'El signo negativo cambia ambos términos; esta distribución es correcta.',
+          ),
+          item(
+            'i2',
+            '−(2x − 5) = −2x − 5',
+            'b2',
+            'Solo cambió el primer signo; el −5 debe convertirse en +5.',
+          ),
+          item(
+            'i3',
+            'x/2 + x/3 → 3x + 2x',
+            'b1',
+            'Con MCM 6, x/2 se convierte en 3x y x/3 en 2x.',
+          ),
+          item(
+            'i4',
+            'x/2 + x/3 → 2x + 3x',
+            'b2',
+            'Se intercambiaron los factores: x/2 se multiplica por 3, no por 2.',
+          ),
+          item(
+            'i5',
+            '−3x = 9 → x = −3',
+            'b1',
+            'Al dividir entre −3, el resultado es negativo: x = −3.',
+          ),
+          item(
+            'i6',
+            '−3x = 9 → x = 3',
+            'b2',
+            'Se perdió el signo negativo al dividir entre −3.',
+          ),
+        ],
+      }),
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l3-s3',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Problema de edades',
+        instruction:
+          'Toca las dos expresiones que representan las edades dentro de 5 años.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Esa expresión representa una edad actual o una parte del planteamiento, no la edad dentro de 5 años.',
+        successExplanation:
+          '¡Correcto! Si Beto tiene x, dentro de 5 años tendrá x + 5; Ana, que hoy tiene 2x, tendrá 2x + 5.',
+        tokens: [
+          t('t1', 'Si'),
+          t('t2', 'Beto'),
+          t('t3', 'tiene'),
+          t('t4', 'x', false, 'x es la edad actual de Beto, no la edad dentro de 5 años.'),
+          t('t5', 'años'),
+          t('t6', ','),
+          t('t7', 'Ana'),
+          t('t8', 'tiene'),
+          t('t9', '2x', false, '2x es la edad actual de Ana; falta sumarle 5 años.'),
+          t('t10', '.'),
+          t('t11', 'Dentro'),
+          t('t12', 'de'),
+          t('t13', '5'),
+          t('t14', 'años'),
+          t('t15', 'tendrán'),
+          t('t16', 'x + 5', true),
+          t('t17', 'y'),
+          t('t18', '2x + 5', true),
+          t('t19', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l3-s4',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Problema de mezclas',
+        instruction:
+          'Clasifica cada planteamiento de mezclas según sea correcto o incorrecto.',
+        successExplanation:
+          '¡Bien! En una mezcla se conserva el volumen total y también la cantidad de soluto; no se suman porcentajes sin considerar los litros.',
+        buckets: [
+          {
+            id: 'b1',
+            title: 'Planteamiento correcto',
+            subtitle: 'Conserva volumen y soluto',
+          },
+          {
+            id: 'b2',
+            title: 'Error típico',
+            subtitle: 'Suma porcentajes o ignora litros',
+          },
+        ],
+        items: [
+          item(
+            'i1',
+            '40 L de mezcla al 20% contienen 8 L de alcohol.',
+            'b1',
+            '0.20 × 40 = 8; el cálculo de soluto es correcto.',
+          ),
+          item(
+            'i2',
+            '10 L al 30% + 30 L al 10% dan 6 L de alcohol.',
+            'b1',
+            '0.30(10) + 0.10(30) = 3 + 3 = 6 litros de alcohol.',
+          ),
+          item(
+            'i3',
+            'La concentración final de 6 L en 40 L es 15%.',
+            'b1',
+            '6/40 = 0.15, es decir, 15%; el cálculo es correcto.',
+          ),
+          item(
+            'i4',
+            'Se suman los porcentajes: 30% + 10% = 40%.',
+            'b2',
+            'Los porcentajes no se suman directamente; hay que ponderar por los litros.',
+          ),
+          item(
+            'i5',
+            'Se multiplican los litros sin convertir los porcentajes.',
+            'b2',
+            'El porcentaje debe expresarse como decimal antes de calcular el soluto.',
+          ),
+          item(
+            'i6',
+            'El total de litros se resta para obtener la concentración.',
+            'b2',
+            'En una mezcla los volúmenes se suman, no se restan.',
+          ),
+        ],
+      }),
     ],
     challenge: {
-      id: 'l3-r1',
+      id: 'mate-u1-l3-r1',
       subject: 'matematicas',
       topic: 'Ecuaciones lineales',
       prompt: String.raw`Si $3(x-1)=2(x+4)$, ¿cuál es el valor de $x$?`,
@@ -608,6 +909,42 @@ export const LESSONS: Lesson[] = [
           '12 + 4 = 16, no 12. Sustituye siempre en ambas ecuaciones.',
         ],
       },
+      {
+        id: 'l4-g4',
+        title: 'Paso 4 · Detecta sistemas dependientes',
+        prompt: String.raw`¿Cuántas soluciones tiene el sistema $2x+y=5$ y $4x+2y=10$?`,
+        chips: [
+          'Infinitas soluciones',
+          'Una solución',
+          'Ninguna solución',
+          'Exactamente dos soluciones',
+        ],
+        correctChip: 0,
+        chipFeedback: [
+          '¡Correcto! La segunda ecuación es el doble de la primera; representan la misma recta y hay infinitas soluciones.',
+          'No es una sola solución: al ser la misma recta, todos sus puntos satisfacen ambas ecuaciones.',
+          'Las rectas coinciden, no son paralelas distintas; por eso no es un sistema incompatible.',
+          'Dos rectas coincidentes no tienen exactamente dos puntos de intersección: tienen infinitos.',
+        ],
+      },
+      {
+        id: 'l4-g5',
+        title: 'Paso 5 · Sustituye una variable',
+        prompt: String.raw`Si $y=2x-1$ y $3x+y=9$, ¿qué ecuación se obtiene al sustituir $y$?`,
+        chips: [
+          String.raw`$3x+2x-1=9$`,
+          String.raw`$3x+2x-1=0$`,
+          String.raw`$3x-2x-1=9$`,
+          String.raw`$3x+2x+1=9$`,
+        ],
+        correctChip: 0,
+        chipFeedback: [
+          '¡Correcto! Sustituye y por 2x − 1 en 3x + y = 9: queda 3x + 2x − 1 = 9.',
+          'El lado derecho sigue siendo 9; no se convierte en 0 al sustituir.',
+          'Cambiaste el signo de 2x; y = 2x − 1 conserva el término +2x.',
+          'Cambiaste el signo de −1: y = 2x − 1 introduce −1, no +1.',
+        ],
+      },
     ],
     practice: [
       {
@@ -655,24 +992,265 @@ export const LESSONS: Lesson[] = [
         subject: 'matematicas',
         topic: 'Sustitución',
         prompt: String.raw`Si $x=2$ y $3x+2y=16$, ¿cuál es el valor de $y$?`,
-        options: [
-          String.raw`$(2,5)$`,
-          String.raw`$(2,8)$`,
-          String.raw`$(5,2)$`,
-          String.raw`$(2,2)$`,
-        ],
+        options: ['5', '8', '2', '3'],
         correctIndex: 0,
         optionFeedback: [
           '¡Correcto! 3(2) + 2y = 16 → 6 + 2y = 16 → y = 5.',
-          'No sustituiste x: 3(2) + 2(8) = 22, no 16.',
-          'Intercambiaste x y y. El enunciado ya indica x = 2.',
-          '3(2) + 2(2) = 10, no 16.',
+          'Si y = 8, entonces 3(2) + 2(8) = 22, no 16.',
+          'Confundiste y con el valor dado de x. El enunciado ya indica x = 2.',
+          'Si y = 3, entonces 3(2) + 2(3) = 12, no 16.',
         ],
         explanation: 'Sustituye x = 2: 6 + 2y = 16 → 2y = 10 → y = 5.',
       },
+      {
+        id: 'l4-p4',
+        subject: 'matematicas',
+        topic: 'Clasificación de sistemas',
+        prompt: String.raw`¿Cuántas soluciones tiene el sistema $x+y=3$ y $x+y=5$?`,
+        options: [
+          'Ninguna solución',
+          'Una solución',
+          'Infinitas soluciones',
+          'Exactamente dos soluciones',
+        ],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! Las rectas son paralelas porque tienen la misma pendiente y distinta ordenada; nunca se cruzan.',
+          'No hay punto de intersección: x+y no puede ser 3 y 5 al mismo tiempo.',
+          'Las ecuaciones no son equivalentes: tienen el mismo lado izquierdo, pero distinto resultado.',
+          'Dos rectas paralelas no se cruzan, así que no hay dos soluciones.',
+        ],
+        explanation:
+          'x+y=3 y x+y=5 son incompatibles: representan rectas paralelas. El sistema no tiene solución.',
+      },
+      {
+        id: 'l4-p5',
+        subject: 'matematicas',
+        topic: 'Problemas de boletos',
+        prompt:
+          'Se vendieron 100 boletos de cine. Los adultos pagaron $50 y los niños $30. Si se recaudaron $4200, ¿cuántos boletos de adulto se vendieron?',
+        options: ['60', '40', '50', '70'],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! a+n=100 y 50a+30n=4200. Al resolver: 20a=1200, a=60.',
+          '40 es el número de boletos de niño; si a=60, entonces n=40.',
+          'Con 50 adultos y 50 niños se recaudan 2500+1500=4000, no 4200.',
+          'Con 70 adultos y 30 niños se recaudan 3500+900=4400, no 4200.',
+        ],
+        explanation:
+          'a+n=100; 50a+30n=4200. Multiplica la primera por 30: 30a+30n=3000. Resta: 20a=1200, a=60.',
+      },
+      {
+        id: 'l4-p6',
+        subject: 'matematicas',
+        topic: 'Problemas de monedas',
+        prompt:
+          'Hay 20 monedas de $2 y $5 que suman $64. ¿Cuántas monedas de $5 hay?',
+        options: ['8', '12', '10', '6'],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! x+y=20 y 2x+5y=64. Al resolver: 3y=24, y=8 monedas de $5.',
+          '12 es el número de monedas de $2; si y=8, entonces x=12.',
+          'Con 10 monedas de $5 y 10 de $2 se obtienen 50+20=70 pesos, no 64.',
+          'Con 6 monedas de $5 y 14 de $2 se obtienen 30+28=58 pesos, no 64.',
+        ],
+        explanation:
+          'Sea x el número de monedas de $2 y y el de $5. x+y=20; 2x+5y=64. Multiplica la primera por 2: 2x+2y=40. Resta: 3y=24, y=8.',
+      },
+    ],
+    screens: [
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l4-s1',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Sistemas dependientes',
+        instruction:
+          'Toca las dos palabras que indican que el sistema tiene infinitas soluciones.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Esa palabra no describe el tipo de sistema. Busca el término que indica que las ecuaciones representan la misma recta y el que nombra la cantidad de soluciones.',
+        successExplanation:
+          '¡Correcto! El sistema es dependiente porque la segunda ecuación es el doble de la primera; por eso tiene infinitas soluciones.',
+        tokens: [
+          t('t1', 'El'),
+          t('t2', 'sistema'),
+          t('t3', '2x + y = 5'),
+          t('t4', 'y'),
+          t('t5', '4x + 2y = 10'),
+          t('t6', 'es'),
+          t('t7', 'dependiente', true),
+          t('t8', 'porque'),
+          t('t9', 'la'),
+          t('t10', 'segunda'),
+          t('t11', 'ecuación'),
+          t('t12', 'es'),
+          t('t13', 'el'),
+          t('t14', 'doble'),
+          t('t15', 'de'),
+          t('t16', 'la'),
+          t('t17', 'primera'),
+          t('t18', ';'),
+          t('t19', 'por'),
+          t('t20', 'eso'),
+          t('t21', 'tiene'),
+          t('t22', 'infinitas', true),
+          t('t23', 'soluciones'),
+          t('t24', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l4-s2',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Número de soluciones',
+        instruction:
+          'Clasifica cada sistema según su número de soluciones.',
+        successExplanation:
+          '¡Excelente! Un sistema puede tener una solución (rectas que se cruzan), ninguna (paralelas distintas) o infinitas (rectas coincidentes).',
+        buckets: [
+          { id: 'b1', title: 'Una solución', subtitle: 'Rectas que se cruzan' },
+          { id: 'b2', title: 'Ninguna solución', subtitle: 'Rectas paralelas' },
+          { id: 'b3', title: 'Infinitas soluciones', subtitle: 'Rectas coincidentes' },
+        ],
+        items: [
+          item(
+            'i1',
+            'x + y = 5; x − y = 1',
+            'b1',
+            'Tienen pendientes distintas; se cruzan en un solo punto (3, 2).',
+          ),
+          item(
+            'i2',
+            '2x + y = 5; 4x + 2y = 10',
+            'b3',
+            'La segunda es el doble de la primera; son la misma recta.',
+          ),
+          item(
+            'i3',
+            'x + y = 3; x + y = 5',
+            'b2',
+            'Misma pendiente y distinta ordenada; son paralelas y no se cruzan.',
+          ),
+          item(
+            'i4',
+            '3x − y = 7; 6x − 2y = 14',
+            'b3',
+            'La segunda ecuación es el doble de la primera; son equivalentes.',
+          ),
+          item(
+            'i5',
+            '2x + 3y = 6; 2x + 3y = 9',
+            'b2',
+            'El mismo lado izquierdo no puede dar dos resultados distintos; son paralelas.',
+          ),
+          item(
+            'i6',
+            'x + 2y = 4; 2x − y = 3',
+            'b1',
+            'Las pendientes son distintas; el sistema tiene una solución única.',
+          ),
+        ],
+      }),
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l4-s3',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Problema de boletos',
+        instruction:
+          'Toca los dos términos que contienen los precios de los boletos.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Ese término no representa el precio de un boleto. Busca los coeficientes que multiplican a las cantidades de adultos y niños.',
+        successExplanation:
+          '¡Correcto! 80a representa el dinero de los adultos y 40n el de los niños; sumados deben dar 3000.',
+        tokens: [
+          t('t1', 'En'),
+          t('t2', 'un'),
+          t('t3', 'cine'),
+          t('t4', 'se'),
+          t('t5', 'vendieron'),
+          t('t6', '50'),
+          t('t7', 'boletos.'),
+          t('t8', 'Los'),
+          t('t9', 'adultos'),
+          t('t10', 'pagaron'),
+          t('t11', '$80'),
+          t('t12', 'y'),
+          t('t13', 'los'),
+          t('t14', 'niños'),
+          t('t15', '$40.'),
+          t('t16', 'Si'),
+          t('t17', 'se'),
+          t('t18', 'recaudaron'),
+          t('t19', '$3000,'),
+          t('t20', 'el'),
+          t('t21', 'sistema'),
+          t('t22', 'es'),
+          t('t23', 'a + n = 50'),
+          t('t24', 'y'),
+          t('t25', '80a', true),
+          t('t26', '+'),
+          t('t27', '40n', true),
+          t('t28', '='),
+          t('t29', '3000'),
+          t('t30', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l4-s4',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Planteamiento de boletos',
+        instruction:
+          'Clasifica cada ecuación según corresponda al planteamiento correcto o a un error típico.',
+        successExplanation:
+          '¡Bien! La cantidad total de boletos se escribe a + n = 50; el dinero se obtiene multiplicando cada cantidad por su precio y sumando: 80a + 40n = 3000.',
+        buckets: [
+          { id: 'b1', title: 'Planteamiento correcto', subtitle: 'Cantidad y dinero' },
+          { id: 'b2', title: 'Error típico', subtitle: 'Operación equivocada' },
+        ],
+        items: [
+          item(
+            'i1',
+            'a + n = 50',
+            'b1',
+            'La suma de boletos de adulto y de niño es el total vendido.',
+          ),
+          item(
+            'i2',
+            '80a + 40n = 3000',
+            'b1',
+            'Cada cantidad se multiplica por su precio y los ingresos se suman.',
+          ),
+          item(
+            'i3',
+            'a − n = 50',
+            'b2',
+            'La diferencia no representa el total de boletos; debe ser una suma.',
+          ),
+          item(
+            'i4',
+            '80n + 40a = 3000',
+            'b2',
+            'Se intercambiaron los precios: los adultos pagan 80 y los niños 40.',
+          ),
+          item(
+            'i5',
+            'a = 50 + n',
+            'b2',
+            'El total no es una diferencia; a + n = 50, no a = 50 + n.',
+          ),
+          item(
+            'i6',
+            '80a + 40n = 50',
+            'b2',
+            'El lado derecho debe ser el dinero recaudado, no el número de boletos.',
+          ),
+        ],
+      }),
     ],
     challenge: {
-      id: 'l4-r1',
+      id: 'mate-u1-l4-r1',
       subject: 'matematicas',
       topic: 'Sistemas de ecuaciones',
       prompt:
@@ -770,6 +1348,24 @@ export const LESSONS: Lesson[] = [
           'Invertiste los símbolos: 1 se excluye y 5 se incluye.',
         ],
       },
+      {
+        id: 'l5-g4',
+        title: 'Paso 4 · Interpreta la recta numérica',
+        prompt: String.raw`¿Cómo se representa $x\ge -2$ en la recta numérica?`,
+        chips: [
+          'Círculo cerrado en −2 y flecha a la derecha',
+          'Círculo abierto en −2 y flecha a la derecha',
+          'Círculo cerrado en −2 y flecha a la izquierda',
+          'Círculo abierto en −2 y flecha a la izquierda',
+        ],
+        correctChip: 0,
+        chipFeedback: [
+          '¡Correcto! El corchete de ≥ incluye el −2, así que el círculo es cerrado y la solución crece hacia la derecha.',
+          'x ≥ −2 sí incluye el −2; por eso el círculo debe ser cerrado, no abierto.',
+          'La desigualdad x ≥ −2 apunta a valores mayores, no menores; la flecha va a la derecha.',
+          'El círculo debe ser cerrado porque el −2 se incluye, y la flecha va a la derecha.',
+        ],
+      },
     ],
     practice: [
       {
@@ -832,9 +1428,232 @@ export const LESSONS: Lesson[] = [
         ],
         explanation: 'x < −2 se escribe (−∞, −2) e incluye todos los números menores que −2.',
       },
+      {
+        id: 'l5-p4',
+        subject: 'matematicas',
+        topic: 'Intervalos',
+        prompt: String.raw`¿Cuál intervalo representa la solución $x\ge -1$?`,
+        options: [
+          String.raw`$[-1,\infty)$`,
+          String.raw`$(-1,\infty)$`,
+          String.raw`$(-\infty,-1]$`,
+          String.raw`$(-\infty,-1)$`,
+        ],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! x ≥ −1 incluye el −1 y se extiende hacia la derecha: [−1, ∞).',
+          'El paréntesis excluiría −1, pero la desigualdad es ≥, no >.',
+          'Ese intervalo representa x ≤ −1, el sentido contrario.',
+          'Ese intervalo representa x < −1: ni incluye −1 ni va hacia la derecha.',
+        ],
+        explanation:
+          'x ≥ −1 incluye el extremo −1 y todos los números mayores: [−1, ∞).',
+      },
+      {
+        id: 'l5-p5',
+        subject: 'matematicas',
+        topic: 'Desigualdades con negativo',
+        prompt: String.raw`Resuelve $5-2x\ge 1$.`,
+        options: [
+          String.raw`$x\le 2$`,
+          String.raw`$x\ge 2$`,
+          String.raw`$x\le -2$`,
+          String.raw`$x\ge -2$`,
+        ],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! −2x ≥ −4; al dividir entre −2 se invierte el signo: x ≤ 2.',
+          'Olvidaste invertir la desigualdad al dividir entre −2.',
+          'El signo del número es incorrecto: −4 ÷ (−2) = 2, no −2.',
+          'Invertiste el signo dos veces: la solución correcta es x ≤ 2.',
+        ],
+        explanation:
+          '5 − 2x ≥ 1 → −2x ≥ −4 → x ≤ 2. Al dividir entre −2, el signo ≥ se invierte a ≤.',
+      },
+    ],
+    screens: [
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l5-s1',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Desigualdad e intervalo',
+        instruction:
+          'Toca las dos representaciones correctas de la misma solución.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Esa expresión no representa la solución de la desigualdad. Revisa el signo y si el extremo se incluye.',
+        successExplanation:
+          '¡Correcto! Al dividir −3x ≥ 9 entre −3 se invierte el signo: x ≤ −3. En intervalos se escribe (−∞, −3], porque −3 sí se incluye.',
+        tokens: [
+          t('t1', 'La'),
+          t('t2', 'solución'),
+          t('t3', 'de'),
+          t('t4', '−3x ≥ 9'),
+          t('t5', 'es'),
+          t('t6', 'x ≤ −3', true),
+          t('t7', ','),
+          t('t8', 'que'),
+          t('t9', 'en'),
+          t('t10', 'notación'),
+          t('t11', 'de'),
+          t('t12', 'intervalos'),
+          t('t13', 'se'),
+          t('t14', 'escribe'),
+          t('t15', '(−∞, −3]', true),
+          t('t16', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l5-s2',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Paréntesis y corchete',
+        instruction:
+          'Clasifica cada desigualdad según el símbolo que debe llevar en el extremo indicado.',
+        successExplanation:
+          '¡Excelente! El paréntesis se usa con < o > porque el extremo no se incluye; el corchete se usa con ≤ o ≥ porque sí se incluye.',
+        buckets: [
+          {
+            id: 'b1',
+            title: 'Paréntesis',
+            subtitle: 'El extremo no se incluye',
+          },
+          {
+            id: 'b2',
+            title: 'Corchete',
+            subtitle: 'El extremo sí se incluye',
+          },
+        ],
+        items: [
+          item(
+            'i1',
+            'x < 2',
+            'b1',
+            'El signo < excluye el 2; se usa paréntesis: (−∞, 2).',
+          ),
+          item(
+            'i2',
+            'x ≤ 2',
+            'b2',
+            'El signo ≤ incluye el 2; se usa corchete: (−∞, 2].',
+          ),
+          item(
+            'i3',
+            'x > −1',
+            'b1',
+            'El signo > excluye el −1; se usa paréntesis: (−1, ∞).',
+          ),
+          item(
+            'i4',
+            'x ≥ −1',
+            'b2',
+            'El signo ≥ incluye el −1; se usa corchete: [−1, ∞).',
+          ),
+          item(
+            'i5',
+            '−3 < x < 3',
+            'b1',
+            'Ambos extremos son estrictos; se usan paréntesis: (−3, 3).',
+          ),
+          item(
+            'i6',
+            '−3 ≤ x ≤ 3',
+            'b2',
+            'Ambos extremos se incluyen; se usan corchetes: [−3, 3].',
+          ),
+        ],
+      }),
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l5-s3',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Recta numérica',
+        instruction:
+          'Toca las dos palabras que indican que el 2 no se incluye en la solución.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Esa palabra describe la dirección o una parte de la gráfica, pero no explica por qué el 2 queda excluido.',
+        successExplanation:
+          '¡Correcto! En x > 2 el círculo es abierto y el 2 no se incluye; la flecha hacia la derecha indica que la solución son los valores mayores que 2.',
+        tokens: [
+          t('t1', 'En'),
+          t('t2', 'x > 2'),
+          t('t3', ','),
+          t('t4', 'el'),
+          t('t5', 'círculo'),
+          t('t6', 'es'),
+          t('t7', 'abierto', true),
+          t('t8', 'porque'),
+          t('t9', 'el'),
+          t('t10', '2'),
+          t('t11', 'no', true),
+          t('t12', 'se'),
+          t('t13', 'incluye'),
+          t('t14', ';'),
+          t('t15', 'la'),
+          t('t16', 'flecha'),
+          t('t17', 'va'),
+          t('t18', 'a'),
+          t('t19', 'la'),
+          t('t20', 'derecha'),
+          t('t21', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l5-s4',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Signo de la desigualdad',
+        instruction:
+          'Clasifica cada despeje según sea correcto o tenga un error de signo.',
+        successExplanation:
+          '¡Bien! Al multiplicar o dividir una desigualdad por un número negativo, el sentido del signo se invierte; el signo del número también se calcula con la regla de los signos.',
+        buckets: [
+          { id: 'b1', title: 'Solución correcta', subtitle: 'Signo bien invertido' },
+          { id: 'b2', title: 'Error de signo', subtitle: 'No invirtió o cambió mal' },
+        ],
+        items: [
+          item(
+            'i1',
+            '−2x > 6 → x < −3',
+            'b1',
+            'Al dividir entre −2 se invierte > a < y 6 ÷ (−2) = −3.',
+          ),
+          item(
+            'i2',
+            '−2x > 6 → x > −3',
+            'b2',
+            'No se invirtió el sentido de la desigualdad al dividir entre −2.',
+          ),
+          item(
+            'i3',
+            '3x < 12 → x < 4',
+            'b1',
+            'Dividir entre 3, que es positivo, conserva el sentido: x < 4.',
+          ),
+          item(
+            'i4',
+            '3x < 12 → x > 4',
+            'b2',
+            'Se invirtió el signo sin dividir entre un negativo; debía quedar x < 4.',
+          ),
+          item(
+            'i5',
+            '−x ≤ 5 → x ≥ −5',
+            'b1',
+            'Multiplicar o dividir entre −1 invierte ≤ a ≥: x ≥ −5.',
+          ),
+          item(
+            'i6',
+            '−x ≤ 5 → x ≤ −5',
+            'b2',
+            'No se invirtió el sentido al multiplicar por −1.',
+          ),
+        ],
+      }),
     ],
     challenge: {
-      id: 'l5-r1',
+      id: 'mate-u1-l5-r1',
       subject: 'matematicas',
       topic: 'Desigualdades lineales',
       prompt: String.raw`¿Cuál es el conjunto solución de $-2(x-3)\le 8$?`,
@@ -931,6 +1750,24 @@ export const LESSONS: Lesson[] = [
           'Una ecuación cuadrática tiene como máximo dos soluciones reales.',
         ],
       },
+      {
+        id: 'l6-g4',
+        title: 'Paso 4 · Factoriza cuando es posible',
+        prompt: String.raw`¿Cuál es la factorización de $x^2-5x+6=0$?`,
+        chips: [
+          String.raw`$(x-2)(x-3)=0$`,
+          String.raw`$(x+2)(x+3)=0$`,
+          String.raw`$(x-6)(x+1)=0$`,
+          String.raw`$(x-1)(x-6)=0$`,
+        ],
+        correctChip: 0,
+        chipFeedback: [
+          '¡Correcto! Dos números que multiplican 6 y suman −5 son −2 y −3: (x−2)(x−3)=0.',
+          'Esos factores dan suma +5 y producto +6; los signos deben ser negativos.',
+          'Producto −6 y suma −5; el producto debe ser +6.',
+          'Producto +6 y suma −7; necesitamos suma −5.',
+        ],
+      },
     ],
     practice: [
       {
@@ -995,9 +1832,244 @@ export const LESSONS: Lesson[] = [
         explanation:
           'x² − 6x + 9 = (x − 3)². La ecuación (x − 3)² = 0 tiene la solución doble x = 3.',
       },
+      {
+        id: 'l6-p4',
+        subject: 'matematicas',
+        topic: 'Fórmula general',
+        prompt: String.raw`Resuelve $2x^2+3x-2=0$ con la fórmula general.`,
+        options: [
+          String.raw`$x=\frac{1}{2},\;x=-2$`,
+          String.raw`$x=-\frac{1}{2},\;x=2$`,
+          String.raw`$x=2,\;x=-1$`,
+          String.raw`$x=1,\;x=-2$`,
+        ],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! Δ = 9 + 16 = 25; x = (−3 ± 5)/4, así que x = 1/2 y x = −2.',
+          'Cambiaste los signos de ambas raíces; al sustituir no anulan la ecuación.',
+          'Con x=2: 2(4)+3(2)−2=12, no 0. No son soluciones.',
+          'Con x=1: 2+3−2=3, no 0. La fórmula da 1/2 y −2.',
+        ],
+        explanation:
+          'a=2, b=3, c=−2. Δ = 3² − 4(2)(−2) = 9+16=25. x = (−3 ± 5)/4 → x=1/2 o x=−2.',
+      },
+      {
+        id: 'l6-p5',
+        subject: 'matematicas',
+        topic: 'Discriminante',
+        prompt: String.raw`¿Cuántas soluciones reales tiene $3x^2-2x+1=0$?`,
+        options: [
+          'Ninguna solución real',
+          'Dos soluciones reales',
+          'Una solución real',
+          'Infinitas soluciones',
+        ],
+        correctIndex: 0,
+        optionFeedback: [
+          '¡Correcto! Δ = (−2)² − 4(3)(1) = 4 − 12 = −8 < 0; no hay soluciones reales.',
+          'El discriminante es negativo, no positivo; no hay dos raíces reales.',
+          'Una solución real requiere Δ = 0, pero aquí Δ = −8.',
+          'Una ecuación cuadrática no puede tener infinitas soluciones reales.',
+        ],
+        explanation:
+          'Δ = b² − 4ac = 4 − 12 = −8. Como es negativo, la ecuación no tiene soluciones reales.',
+      },
+    ],
+    screens: [
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l6-s1',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Coeficientes cuadráticos',
+        instruction:
+          'Toca los tres términos que contienen a, b y c en la ecuación.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Ese término no corresponde a un coeficiente de la forma ax² + bx + c. Busca el término cuadrático, el lineal y el constante.',
+        successExplanation:
+          '¡Correcto! En 3x² + 7x − 2 = 0, a = 3 por el término 3x², b = 7 por el término 7x y c = −2 por el término constante.',
+        tokens: [
+          t('t1', 'En'),
+          t('t2', 'la'),
+          t('t3', 'ecuación'),
+          t('t4', '3x²', true),
+          t('t5', '+'),
+          t('t6', '7x', true),
+          t('t7', '−'),
+          t('t8', '2', true),
+          t('t9', '='),
+          t('t10', '0'),
+          t('t11', ','),
+          t('t12', 'los'),
+          t('t13', 'coeficientes'),
+          t('t14', 'son'),
+          t('t15', 'a = 3, b = 7 y c = −2.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l6-s2',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Discriminante y soluciones',
+        instruction:
+          'Clasifica cada ecuación según el número de soluciones reales que tiene.',
+        successExplanation:
+          '¡Excelente! El signo del discriminante decide: positivo, dos soluciones reales; cero, una solución doble; negativo, ninguna solución real.',
+        buckets: [
+          {
+            id: 'b1',
+            title: 'Dos soluciones reales',
+            subtitle: 'Δ > 0',
+          },
+          {
+            id: 'b2',
+            title: 'Una solución real',
+            subtitle: 'Δ = 0',
+          },
+          {
+            id: 'b3',
+            title: 'Ninguna solución real',
+            subtitle: 'Δ < 0',
+          },
+        ],
+        items: [
+          item(
+            'i1',
+            'x² − 5x + 6 = 0',
+            'b1',
+            'Δ = 25 − 24 = 1 > 0; tiene dos soluciones reales distintas.',
+          ),
+          item(
+            'i2',
+            'x² + 2x + 1 = 0',
+            'b2',
+            'Δ = 4 − 4 = 0; tiene una solución real doble.',
+          ),
+          item(
+            'i3',
+            'x² + 2x + 5 = 0',
+            'b3',
+            'Δ = 4 − 20 = −16 < 0; no tiene soluciones reales.',
+          ),
+          item(
+            'i4',
+            'x² − 9 = 0',
+            'b1',
+            'Δ = 0 + 36 = 36 > 0; sus soluciones son 3 y −3.',
+          ),
+          item(
+            'i5',
+            'x² − 6x + 9 = 0',
+            'b2',
+            'Δ = 36 − 36 = 0; el trinomio es (x−3)².',
+          ),
+          item(
+            'i6',
+            'x² + x + 1 = 0',
+            'b3',
+            'Δ = 1 − 4 = −3 < 0; no hay soluciones reales.',
+          ),
+        ],
+      }),
+      textScreen({
+        type: 'text-highlighter',
+        id: 'mate-u1-l6-s3',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Fórmula general',
+        instruction:
+          'Toca las dos partes del discriminante que se restan.',
+        selectionMode: 'multiple',
+        defaultWrongFeedback:
+          'Esa parte no forma el discriminante b² − 4ac. Revisa la fórmula general y separa los dos términos de la resta.',
+        successExplanation:
+          '¡Correcto! El discriminante es b² − 4ac: se resta el término 4ac del cuadrado de b.',
+        tokens: [
+          t('t1', 'La'),
+          t('t2', 'fórmula'),
+          t('t3', 'general'),
+          t('t4', 'x = (−b ± √(b² − 4ac)) / 2a'),
+          t('t5', 'permite'),
+          t('t6', 'resolver'),
+          t('t7', 'cualquier'),
+          t('t8', 'ecuación'),
+          t('t9', 'cuadrática.'),
+          t('t10', 'El'),
+          t('t11', 'discriminante'),
+          t('t12', 'es'),
+          t('t13', 'b²', true),
+          t('t14', '−'),
+          t('t15', '4ac', true),
+          t('t16', '.'),
+        ],
+      }),
+      sorterScreen({
+        type: 'category-sorter',
+        id: 'mate-u1-l6-s4',
+        subject: 'matematicas',
+        contextLabel: 'Matemáticas · Método de solución',
+        instruction:
+          'Clasifica cada ecuación según el método más directo para resolverla.',
+        successExplanation:
+          '¡Bien! Si el trinomio es factorizable, conviene factorizar; una diferencia de cuadrados se resuelve al instante; si no hay factorización clara, usa la fórmula general.',
+        buckets: [
+          {
+            id: 'b1',
+            title: 'Factorización',
+            subtitle: 'Trinomio factorizable',
+          },
+          {
+            id: 'b2',
+            title: 'Fórmula general',
+            subtitle: 'Coeficientes no evidentes',
+          },
+          {
+            id: 'b3',
+            title: 'Diferencia de cuadrados',
+            subtitle: 'a² − b²',
+          },
+        ],
+        items: [
+          item(
+            'i1',
+            'x² − 5x + 6 = 0',
+            'b1',
+            'Se factoriza como (x−2)(x−3)=0.',
+          ),
+          item(
+            'i2',
+            'x² − 9 = 0',
+            'b3',
+            'Es (x−3)(x+3)=0, una diferencia de cuadrados.',
+          ),
+          item(
+            'i3',
+            '3x² + 5x + 1 = 0',
+            'b2',
+            'Δ = 25 − 12 = 13 no es cuadrado perfecto; conviene la fórmula general.',
+          ),
+          item(
+            'i4',
+            'x² + 6x + 9 = 0',
+            'b1',
+            'Es el trinomio cuadrado perfecto (x+3)².',
+          ),
+          item(
+            'i5',
+            '3x² − 7x + 1 = 0',
+            'b2',
+            'Los coeficientes no factorizan de forma sencilla; conviene la fórmula general.',
+          ),
+          item(
+            'i6',
+            '4x² − 25 = 0',
+            'b3',
+            'Es (2x−5)(2x+5)=0, diferencia de cuadrados.',
+          ),
+        ],
+      }),
     ],
     challenge: {
-      id: 'l6-r1',
+      id: 'mate-u1-l6-r1',
       subject: 'matematicas',
       topic: 'Discriminante y parámetros',
       prompt: String.raw`Si la ecuación $x^2-4x+m=0$ tiene una sola solución real, ¿cuánto vale $m$?`,
@@ -1016,15 +2088,3 @@ export const LESSONS: Lesson[] = [
     },
   },
 ];
-
-export const FREE_LESSON_IDS = LESSONS.filter((lesson) => lesson.free).map(
-  (lesson) => lesson.id,
-);
-
-export const LESSON_MAP = new Map(
-  LESSONS.map((lesson) => [lesson.id, lesson]),
-);
-
-export function getLesson(id: string | undefined): Lesson | undefined {
-  return id ? LESSON_MAP.get(id) : undefined;
-}

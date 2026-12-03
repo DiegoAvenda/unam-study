@@ -1,0 +1,87 @@
+import type { SubjectId } from '../lib/catalog';
+import type {
+  CurriculumLesson,
+  CurriculumSubject,
+  CurriculumUnit,
+} from '../types/curriculum';
+import { LESSONS } from './lessons';
+import { MATH_UNIT_2 } from './subjects/matematicas-unit2';
+import { ESPANOL_LESSONS, ESPANOL_UNITS } from './subjects/espanol';
+
+/**
+ * Las seis lecciones originales de Matemáticas conservan su arreglo para no
+ * alterar las pruebas de contenido existentes. La Unidad 2 se registra desde
+ * su propio módulo y ambas se combinan en el currículo general.
+ */
+export const MATH_REGISTERED: CurriculumLesson[] = LESSONS.map((lesson) => ({
+  ...lesson,
+  subject: 'matematicas',
+}));
+
+export const MATH_UNIT: CurriculumUnit = {
+  id: 'mate-u1',
+  subject: 'matematicas',
+  order: 1,
+  title: 'Unidad 1 · Álgebra y Ecuaciones',
+  description:
+    'Exponentes, productos notables, ecuaciones lineales, sistemas y ecuaciones cuadráticas.',
+  lessons: MATH_REGISTERED,
+};
+
+export const MATH_LESSONS: CurriculumLesson[] = [
+  ...MATH_REGISTERED,
+  ...MATH_UNIT_2.lessons,
+];
+
+const MATH_SUBJECT: CurriculumSubject = {
+  id: 'matematicas',
+  units: [MATH_UNIT, MATH_UNIT_2],
+  lessons: MATH_LESSONS,
+};
+
+const ESPANOL_SUBJECT: CurriculumSubject = {
+  id: 'espanol',
+  units: ESPANOL_UNITS,
+  lessons: ESPANOL_LESSONS,
+};
+
+export const CURRICULUM: CurriculumSubject[] = [
+  MATH_SUBJECT,
+  ESPANOL_SUBJECT,
+];
+
+export const ALL_LESSONS: CurriculumLesson[] = CURRICULUM.flatMap(
+  (subject) => subject.lessons,
+);
+
+const LESSON_INDEX = new Map(
+  ALL_LESSONS.map((lesson) => [lesson.id, lesson] as const),
+);
+
+export function getLesson(id: string | undefined): CurriculumLesson | undefined {
+  return id ? LESSON_INDEX.get(id) : undefined;
+}
+
+export function getSubjectCurriculum(
+  subject: SubjectId,
+): CurriculumSubject | undefined {
+  return CURRICULUM.find((entry) => entry.id === subject);
+}
+
+export function getSubjectLessons(subject: SubjectId): CurriculumLesson[] {
+  return getSubjectCurriculum(subject)?.lessons ?? [];
+}
+
+export function getNextLesson(
+  lesson: CurriculumLesson,
+): CurriculumLesson | undefined {
+  const subject = getSubjectCurriculum(lesson.subject);
+  if (!subject) return undefined;
+  const index = subject.lessons.findIndex((entry) => entry.id === lesson.id);
+  if (index < 0) return undefined;
+  return subject.lessons[index + 1];
+}
+
+export function getSubjectUnits(subject: SubjectId): CurriculumUnit[] {
+  return getSubjectCurriculum(subject)?.units ?? [];
+}

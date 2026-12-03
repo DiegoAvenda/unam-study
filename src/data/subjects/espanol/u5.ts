@@ -1,0 +1,600 @@
+import type { CurriculumUnit } from '../../../types/curriculum';
+import {
+  challenge,
+  guided,
+  item,
+  sorterScreen,
+  t,
+  textScreen,
+} from './shared';
+
+export const UNIT: CurriculumUnit = {
+  id: 'esp-u5',
+  subject: 'espanol',
+  order: 5,
+  title: 'Unidad 5 · Redacción y vicios del lenguaje',
+  description:
+    'Mejora la coherencia y la cohesión, y corrige anfibologías, pleonasmos, barbarismos y solecismos.',
+  lessons: [
+    {
+      id: 'esp-u5-l1',
+      subject: 'espanol',
+      order: 9,
+      title: 'Coherencia, cohesión y conectores',
+      subtitle:
+        'Une ideas con relaciones lógicas claras y evita saltos que rompen el sentido.',
+      unit: 'Unidad 5 · Redacción y vicios del lenguaje',
+      minutes: 17,
+      xp: 95,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Distinguir coherencia y cohesión en un texto breve.',
+        'Reconocer conectores adversativos, causales y consecutivos.',
+        'Detectar un conector que rompe la relación lógica entre enunciados.',
+      ],
+      concept: {
+        title: 'Un texto que se sostiene',
+        body:
+          'La coherencia es la unidad de sentido: las ideas se relacionan de manera lógica. La cohesión es la unión formal mediante conectores, pronombres y referencias. Un conector mal elegido puede hacer que dos oraciones correctas por separado resulten incoherentes juntas.',
+        examples: [],
+      },
+      guided: [
+        guided(
+          'esp-u5-l1-g1',
+          'Paso 1 · Identifica el conector',
+          '¿Qué tipo de conector es «sin embargo»?',
+          ['Adversativo', 'Causal', 'Consecutivo', 'Explicativo'],
+          0,
+          [
+            '¡Correcto! «Sin embargo» introduce un contraste u obstáculo frente a lo dicho.',
+            'Un causal sería «porque» o «debido a»; «sin embargo» no expresa causa.',
+            'Un consecutivo sería «por lo tanto» o «en consecuencia»; aquí no se concluye.',
+            'Un explicativo sería «es decir»; «sin embargo» no aclara, contrasta.',
+          ],
+        ),
+        guided(
+          'esp-u5-l1-g2',
+          'Paso 2 · Elige la relación lógica',
+          'Completa: «La lluvia fue intensa; ____, se canceló el partido».',
+          ['Por eso', 'Sin embargo', 'Aunque', 'Es decir'],
+          0,
+          [
+            '¡Muy bien! La cancelación es una consecuencia de la lluvia intensa.',
+            '«Sin embargo» marcaría un contraste: la lluvia intensa no se opone a cancelar.',
+            '«Aunque» introduce una concesión y cambiaría la estructura de la oración.',
+            '«Es decir» reformula, pero no expresa la relación de causa y consecuencia.',
+          ],
+        ),
+      ],
+      practice: [],
+      challenge: challenge(
+        'esp-u5-l1-r1',
+        'Conectores · Trampa UNAM',
+        'Completa: «La medida era urgente; ____, no se pudo aplicar de inmediato por falta de presupuesto».',
+        ['sin embargo', 'por lo tanto', 'porque', 'es decir'],
+        0,
+        [
+          '¡Correcto! «Sin embargo» introduce el obstáculo que impidió aplicar la medida urgente.',
+          '«Por lo tanto» presentaría la falta de presupuesto como consecuencia de la urgencia, lo cual no es lógico.',
+          '«Porque» explicaría la causa de la urgencia, pero la segunda parte habla de una dificultad para aplicarla.',
+          '«Es decir» reformularía la urgencia, no introduciría el obstáculo.',
+        ],
+        'La relación es de contraste: algo urgente que, aun así, no puede aplicarse. El conector debe señalar ese obstáculo, no una consecuencia.',
+        'Trampa UNAM: no elijas el conector por su frecuencia. Primero determina la relación lógica entre las dos ideas.',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'esp-u5-l1-s1',
+          subject: 'espanol',
+          contextLabel: 'Español · Conectores adversativos',
+          instruction: 'Toca los dos conectores adversativos.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Ese conector no expresa contraste. Busca las expresiones que oponen una dificultad a una acción.',
+          successExplanation:
+            '¡Correcto! «Sin embargo» y «No obstante» introducen el contraste entre las dificultades y la continuación del equipo. «Por lo tanto» es consecutivo.',
+          tokens: [
+            t('t1', 'El'),
+            t('t2', 'proyecto'),
+            t('t3', 'parecía'),
+            t('t4', 'sencillo'),
+            t('t5', ';'),
+            t('t6', 'sin embargo', true),
+            t('t7', ','),
+            t('t8', 'surgieron'),
+            t('t9', 'dificultades'),
+            t('t10', '.'),
+            t('t11', 'No obstante', true),
+            t('t12', ','),
+            t('t13', 'el'),
+            t('t14', 'equipo'),
+            t('t15', 'continuó'),
+            t('t16', 'y'),
+            t(
+              't17',
+              'por lo tanto',
+              false,
+              '«Por lo tanto» es consecutivo: introduce un resultado, no un contraste.',
+            ),
+            t('t18', ','),
+            t(
+              't19',
+              'terminó',
+              false,
+              '«Terminó» es el verbo de la consecuencia; no es un conector adversativo.',
+            ),
+            t('t20', 'a'),
+            t('t21', 'tiempo'),
+            t('t22', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'esp-u5-l1-s2',
+          subject: 'espanol',
+          contextLabel: 'Español · Tipos de conector',
+          instruction:
+            'Clasifica cada conector según la relación lógica que establece.',
+          successExplanation:
+            '¡Excelente! Los adversativos contrastan; los causales explican el motivo; los consecutivos presentan un resultado.',
+          buckets: [
+            {
+              id: 'b1',
+              title: 'Adversativo',
+              subtitle: 'Contraste u obstáculo',
+            },
+            { id: 'b2', title: 'Causal', subtitle: 'Motivo o causa' },
+            {
+              id: 'b3',
+              title: 'Consecutivo',
+              subtitle: 'Resultado o consecuencia',
+            },
+          ],
+          items: [
+            item(
+              'i1',
+              'sin embargo',
+              'b1',
+              'Introduce un contraste: adversativo.',
+            ),
+            item(
+              'i2',
+              'porque',
+              'b2',
+              'Introduce el motivo: causal.',
+            ),
+            item(
+              'i3',
+              'por lo tanto',
+              'b3',
+              'Introduce una consecuencia: consecutivo.',
+            ),
+            item(
+              'i4',
+              'no obstante',
+              'b1',
+              'Señala un obstáculo o contraste: adversativo.',
+            ),
+            item(
+              'i5',
+              'debido a',
+              'b2',
+              'Indica la causa: causal.',
+            ),
+            item(
+              'i6',
+              'en consecuencia',
+              'b3',
+              'Introduce el resultado: consecutivo.',
+            ),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'esp-u5-l1-s3',
+          subject: 'espanol',
+          contextLabel: 'Español · Coherencia',
+          instruction:
+            'Toca el conector que rompe la relación lógica del segundo enunciado.',
+          selectionMode: 'single',
+          defaultWrongFeedback:
+            'Ese conector no es el que produce el salto lógico. Compara qué relación existe entre cancelar el partido y que los aficionados permanezcan.',
+          successExplanation:
+            '¡Correcto! El segundo «Por eso» es incoherente: si se canceló el partido, lo esperable es que los aficionados se retiraran, no que permanecieran. El conector debería ser adversativo.',
+          tokens: [
+            t('t1', 'La'),
+            t('t2', 'lluvia'),
+            t('t3', 'fue'),
+            t('t4', 'intensa'),
+            t('t5', ';'),
+            t(
+              't6',
+              'por eso',
+              false,
+              'El primer «por eso» sí es coherente: la lluvia intensa causó la cancelación.',
+            ),
+            t('t7', ','),
+            t('t8', 'se'),
+            t(
+              't9',
+              'canceló',
+              false,
+              '«Canceló» es la acción consecuencia de la lluvia; no es el conector.',
+            ),
+            t('t10', 'el'),
+            t('t11', 'partido'),
+            t('t12', '.'),
+            t('t13', 'Por eso', true),
+            t('t14', ','),
+            t('t15', 'los'),
+            t('t16', 'aficionados'),
+            t(
+              't17',
+              'permanecieron',
+              false,
+              '«Permanecer» no se sigue de la cancelación; por eso el conector es incoherente.',
+            ),
+            t('t18', 'en'),
+            t('t19', 'el'),
+            t('t20', 'estadio'),
+            t('t21', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'esp-u5-l1-s4',
+          subject: 'espanol',
+          contextLabel: 'Español · Coherencia textual',
+          instruction:
+            'Clasifica cada par de enunciados según la relación que construyen.',
+          successExplanation:
+            '¡Bien! Un texto es coherente cuando el conector respeta la relación lógica entre las ideas; si la invierte, el resultado suena contradictorio.',
+          buckets: [
+            {
+              id: 'b1',
+              title: 'Coherente',
+              subtitle: 'La relación lógica funciona',
+            },
+            {
+              id: 'b2',
+              title: 'Incoherente',
+              subtitle: 'El conector rompe la lógica',
+            },
+          ],
+          items: [
+            item(
+              'i1',
+              'Estudió toda la semana; por eso aprobó.',
+              'b1',
+              'El estudio es causa del resultado: relación coherente.',
+            ),
+            item(
+              'i2',
+              'Estudió toda la semana; sin embargo, aprobó.',
+              'b2',
+              '«Sin embargo» presenta el aprobar como un contraste, cuando es lo esperable: incoherente.',
+            ),
+            item(
+              'i3',
+              'La lluvia fue intensa; por eso se canceló el partido.',
+              'b1',
+              'La cancelación es consecuencia de la lluvia: coherente.',
+            ),
+            item(
+              'i4',
+              'La lluvia fue intensa; por eso los aficionados se fueron contentos.',
+              'b2',
+              'La lluvia intensa no explica por sí sola la alegría de los aficionados: incoherente.',
+            ),
+            item(
+              'i5',
+              'No había presupuesto; por lo tanto, el proyecto se canceló.',
+              'b1',
+              'La falta de presupuesto conduce a la cancelación: coherente.',
+            ),
+            item(
+              'i6',
+              'No había presupuesto; sin embargo, el proyecto se canceló.',
+              'b2',
+              'La cancelación es consecuencia esperable, no un contraste: incoherente.',
+            ),
+          ],
+        }),
+      ],
+    },
+    {
+      id: 'esp-u5-l2',
+      subject: 'espanol',
+      order: 10,
+      title: 'Anfibología, pleonasmo, barbarismo y solecismo',
+      subtitle:
+        'Reconoce los vicios que oscurecen el mensaje y elige la versión correcta.',
+      unit: 'Unidad 5 · Redacción y vicios del lenguaje',
+      minutes: 18,
+      xp: 100,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Distinguir anfibología, pleonasmo, barbarismo y solecismo.',
+        'Corregir redundancias y errores de concordancia.',
+        'Deshacer ambigüedades mediante una redacción precisa.',
+      ],
+      concept: {
+        title: 'Cuando el lenguaje estorba',
+        body:
+          'La anfibología produce doble sentido; el pleonasmo repite información innecesaria; el barbarismo es una forma incorrecta o ajena a la norma; el solecismo es un error de sintaxis o concordancia. Corregirlos exige precisión, no solo cambiar palabras.',
+        examples: [],
+      },
+      guided: [
+        guided(
+          'esp-u5-l2-g1',
+          'Paso 1 · Reconoce el pleonasmo',
+          '¿Qué vicio del lenguaje hay en «subir para arriba»?',
+          ['Pleonasmo', 'Anfibología', 'Barbarismo', 'Solecismo'],
+          0,
+          [
+            '¡Correcto! «Subir» ya implica movimiento hacia arriba; «para arriba» repite información innecesaria.',
+            'La anfibología genera doble sentido; aquí hay redundancia, no ambigüedad.',
+            'El barbarismo es una forma incorrecta; «subir para arriba» es una redundancia normativa.',
+            'El solecismo afecta la sintaxis o la concordancia; aquí el problema es la repetición.',
+          ],
+        ),
+        guided(
+          'esp-u5-l2-g2',
+          'Paso 2 · Detecta la ambigüedad',
+          '¿Qué vicio hay en «Pedro dijo a Juan que su hermano llegó»?',
+          ['Anfibología', 'Pleonasmo', 'Barbarismo', 'Solecismo'],
+          0,
+          [
+            '¡Muy bien! «Su» puede referirse al hermano de Pedro o al de Juan; el sentido es ambiguo.',
+            'No hay repetición innecesaria, sino un referente poco claro.',
+            'No hay una forma léxica incorrecta; el problema es la interpretación.',
+            'La sintaxis es posible; lo que falla es la precisión del referente.',
+          ],
+        ),
+      ],
+      practice: [],
+      challenge: challenge(
+        'esp-u5-l2-r1',
+        'Solecismo · Trampa UNAM',
+        '¿Cuál es la versión correcta de «Se necesita vendedores para la tienda»?',
+        [
+          'Se necesitan vendedores para la tienda.',
+          'Se necesita vendedor para la tienda.',
+          'Se necesitan vendedor para la tienda.',
+          'Se necesita que vendedores para la tienda.',
+        ],
+        0,
+        [
+          '¡Correcto! En la pasiva refleja, el verbo concuerda con el sujeto paciente: «vendedores» exige «se necesitan».',
+          'El cambio a singular evita el error, pero altera el número del sustantivo original.',
+          'Mantiene la falta de concordancia entre «se necesitan» y «vendedor».',
+          'La construcción «se necesita que vendedores» es agramatical.',
+        ],
+        'Con «se» impersonal o pasiva refleja, el verbo debe concordar con el sustantivo que funciona como sujeto paciente: «Se necesitan vendedores».',
+        'Trampa UNAM: el error no está en «se», sino en la concordancia entre el verbo y «vendedores».',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'esp-u5-l2-s1',
+          subject: 'espanol',
+          contextLabel: 'Español · Pleonasmo',
+          instruction: 'Toca las palabras que forman el pleonasmo.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esas palabras no forman la redundancia. Busca la acción y la expresión que repite una idea ya contenida en ella.',
+          successExplanation:
+            '¡Correcto! «Subió» ya contiene la idea de ir hacia arriba; «arriba» la repite sin necesidad. Ese es el pleonasmo.',
+          tokens: [
+            t('t1', 'El'),
+            t(
+              't2',
+              'testigo',
+              false,
+              '«Testigo» identifica al sujeto; no participa en la redundancia.',
+            ),
+            t('t3', 'subió', true),
+            t('t4', 'para'),
+            t('t5', 'arriba', true),
+            t('t6', 'las'),
+            t(
+              't7',
+              'escaleras',
+              false,
+              '«Escaleras» es el objeto directo; no forma el pleonasmo.',
+            ),
+            t('t8', 'y'),
+            t('t9', 'luego'),
+            t('t10', 'declaró'),
+            t('t11', 'ante'),
+            t('t12', 'el'),
+            t(
+              't13',
+              'juez',
+              false,
+              '«Juez» es el destinatario de la declaración; no es parte de la redundancia.',
+            ),
+            t('t14', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'esp-u5-l2-s2',
+          subject: 'espanol',
+          contextLabel: 'Español · Vicios del lenguaje',
+          instruction:
+            'Clasifica cada ejemplo en el vicio del lenguaje que corresponde.',
+          successExplanation:
+            '¡Excelente! La anfibología crea ambigüedad; el pleonasmo repite; el barbarismo usa una forma incorrecta; el solecismo falla en la sintaxis o la concordancia.',
+          buckets: [
+            {
+              id: 'b1',
+              title: 'Anfibología',
+              subtitle: 'Doble sentido',
+            },
+            {
+              id: 'b2',
+              title: 'Pleonasmo',
+              subtitle: 'Redundancia',
+            },
+            {
+              id: 'b3',
+              title: 'Barbarismo',
+              subtitle: 'Forma incorrecta',
+            },
+            {
+              id: 'b4',
+              title: 'Solecismo',
+              subtitle: 'Error de sintaxis o concordancia',
+            },
+          ],
+          items: [
+            item(
+              'i1',
+              'Pedro dijo a Juan que su hermano llegó.',
+              'b1',
+              '«Su» puede referirse a Pedro o a Juan: anfibología.',
+            ),
+            item(
+              'i2',
+              'Se venden medias para damas de lana.',
+              'b1',
+              'No queda claro si las medias o las damas son de lana: anfibología.',
+            ),
+            item(
+              'i3',
+              'Subir para arriba.',
+              'b2',
+              '«Subir» ya implica hacia arriba: pleonasmo.',
+            ),
+            item(
+              'i4',
+              'Salir al exterior.',
+              'b2',
+              'Salir ya implica ir afuera: pleonasmo.',
+            ),
+            item(
+              'i5',
+              'Haiga mucha gente.',
+              'b3',
+              '«Haiga» es una forma incorrecta por «haya»: barbarismo.',
+            ),
+            item(
+              'i6',
+              'Dentrar a la casa.',
+              'b3',
+              '«Dentrar» no existe en la norma; es «entrar»: barbarismo.',
+            ),
+            item(
+              'i7',
+              'Han habido muchas personas.',
+              'b4',
+              'El auxiliar «haber» en estas construcciones es impersonal: «ha habido»: solecismo.',
+            ),
+            item(
+              'i8',
+              'Se necesita vendedores.',
+              'b4',
+              'Falta la concordancia entre «se necesitan» y «vendedores»: solecismo.',
+            ),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'esp-u5-l2-s3',
+          subject: 'espanol',
+          contextLabel: 'Español · Solecismo',
+          instruction:
+            'Toca la forma verbal que produce el solecismo.',
+          selectionMode: 'single',
+          defaultWrongFeedback:
+            'Esa palabra no contiene el error de concordancia. Revisa la construcción impersonal con «haber».',
+          successExplanation:
+            '¡Correcto! En «han habido», el auxiliar «haber» debe ir en singular: «ha habido muchas personas». El error está en «Han»; «habido» es el participio correcto.',
+          tokens: [
+            t(
+              't1',
+              'Han',
+              true,
+            ),
+            t(
+              't2',
+              'habido',
+              false,
+              '«Habido» es el participio correcto; el error está en el auxiliar «Han», que debe ser «ha».',
+            ),
+            t('t3', 'muchas'),
+            t('t4', 'personas'),
+            t('t5', 'en'),
+            t('t6', 'la'),
+            t('t7', 'reunión'),
+            t('t8', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'esp-u5-l2-s4',
+          subject: 'espanol',
+          contextLabel: 'Español · Corrección de vicios',
+          instruction:
+            'Clasifica cada oración según esté correcta o conserve un vicio del lenguaje.',
+          successExplanation:
+            '¡Bien! La corrección elimina la redundancia, la ambigüedad o la falta de concordancia sin cambiar el sentido original.',
+          buckets: [
+            {
+              id: 'b1',
+              title: 'Oración correcta',
+              subtitle: 'Sin vicio',
+            },
+            {
+              id: 'b2',
+              title: 'Oración con vicio',
+              subtitle: 'Requiere corrección',
+            },
+          ],
+          items: [
+            item(
+              'i1',
+              'Subió las escaleras.',
+              'b1',
+              'No hay redundancia: «subir» ya implica el movimiento y no se repite: correcta.',
+            ),
+            item(
+              'i2',
+              'Subió para arriba.',
+              'b2',
+              'Repite la idea de subir: pleonasmo.',
+            ),
+            item(
+              'i3',
+              'Se necesitan vendedores.',
+              'b1',
+              'El verbo concuerda con «vendedores»: correcta.',
+            ),
+            item(
+              'i4',
+              'Se necesita vendedores.',
+              'b2',
+              'Falta la concordancia entre el verbo y el sustantivo plural: solecismo.',
+            ),
+            item(
+              'i5',
+              'Pedro dijo a Juan que su hermano llegó.',
+              'b2',
+              '«Su» es ambiguo: anfibología.',
+            ),
+            item(
+              'i6',
+              'Pedro dijo a Juan: «Mi hermano llegó».',
+              'b1',
+              'El posesivo «mi» aclara que habla del hermano de Pedro: correcta.',
+            ),
+          ],
+        }),
+      ],
+    },
+  ],
+};

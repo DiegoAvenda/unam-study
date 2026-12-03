@@ -1,7 +1,7 @@
 import type { GuestPayload } from '../types/app';
 import type { UserDoc } from '../types/db';
 import { getCareer } from '../lib/catalog';
-import { getLesson } from '../data/lessons';
+import { getLesson } from '../data/curriculum';
 import { clampAnswers, evaluateDiagnostic, findQuestionById } from '../lib/scoring';
 import {
   completeLesson,
