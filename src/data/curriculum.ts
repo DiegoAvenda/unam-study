@@ -10,11 +10,15 @@ import { MATH_UNIT_3 } from './subjects/matematicas-unit3';
 import { MATH_UNIT_4 } from './subjects/matematicas-unit4';
 import { ESPANOL_LESSONS, ESPANOL_UNITS } from './subjects/espanol';
 import { FISICA_LESSONS, FISICA_UNITS } from './subjects/fisica';
+import { QUIMICA_LESSONS, QUIMICA_UNITS } from './subjects/quimica';
+import { BIOLOGIA_LESSONS, BIOLOGIA_UNITS } from './subjects/biologia';
 
 /**
  * Las seis lecciones originales de Matemáticas conservan su arreglo para no
  * alterar las pruebas de contenido existentes. Las unidades 2, 3 y 4 se
  * registran desde sus propios módulos y se combinan en el currículo general.
+ * Química y Biología se registran desde sus propios módulos con 6 unidades
+ * y 12 lecciones cada una.
  */
 export const MATH_REGISTERED: CurriculumLesson[] = LESSONS.map((lesson) => ({
   ...lesson,
@@ -56,10 +60,24 @@ const FISICA_SUBJECT: CurriculumSubject = {
   lessons: FISICA_LESSONS,
 };
 
+const QUIMICA_SUBJECT: CurriculumSubject = {
+  id: 'quimica',
+  units: QUIMICA_UNITS,
+  lessons: QUIMICA_LESSONS,
+};
+
+const BIOLOGIA_SUBJECT: CurriculumSubject = {
+  id: 'biologia',
+  units: BIOLOGIA_UNITS,
+  lessons: BIOLOGIA_LESSONS,
+};
+
 export const CURRICULUM: CurriculumSubject[] = [
   MATH_SUBJECT,
   ESPANOL_SUBJECT,
   FISICA_SUBJECT,
+  QUIMICA_SUBJECT,
+  BIOLOGIA_SUBJECT,
 ];
 
 export const ALL_LESSONS: CurriculumLesson[] = CURRICULUM.flatMap(

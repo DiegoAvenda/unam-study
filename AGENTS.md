@@ -105,3 +105,215 @@ Also:
   in the repository.
 
 <!-- END solid-2.0-primer -->
+
+<!--
+  AÑADIR AL FINAL del AGENTS.md existente.
+  No modifica ni reemplaza las reglas de Solid 2.0 ya escritas arriba; las complementa.
+  Si algo de aquí parece contradecir la sección de Solid 2.0, gana la sección de Solid 2.0.
+  Las secciones 1-9 son reglas estables. La sección 10 es un snapshot verificado el
+  2026-12-03 contra el código y puede envejecer: ante conflicto, el código manda.
+-->
+
+---
+
+# Acierto UNAM (by AvenLabs): contexto y reglas del proyecto
+
+## 1. Qué es este proyecto
+
+Plataforma web interactiva para preparar el **Examen de Admisión a Licenciatura de la UNAM** (Concurso de Selección: 120 reactivos, 3 horas, sin calculadora). El producto gira alrededor de **velocidad táctica y precisión bajo reloj** (objetivo: ~90 s por reactivo), no de aprendizaje pausado.
+
+Tres diferenciadores que cualquier cambio debe respetar:
+
+1. **Diagnóstico forense por distractor:** cada inciso incorrecto explica el error mecánico o conceptual exacto que lo produce.
+2. **Detección de trampas DGAE:** descarte rápido sin calculadora, puntos críticos y retos estilo examen real.
+3. **Proyección de aciertos por carrera:** el avance actualiza el puntaje proyectado (sobre 120) contra el corte histórico de la carrera y plantel elegidos.
+
+Modelo de negocio: **"Pase de Convocatoria"**, pago único por temporada (~$699 MXN, acceso hasta el día del examen), no suscripción. Métodos: tarjeta, SPEI, OXXO. Embudos gratuitos: diagnóstico de 24 reactivos y 1–2 lecciones gratis por materia. La Calculadora de Aciertos (SEO) es **roadmap, aún no existe**.
+
+## 2. Stack y límites (complementa la sección de Solid 2.0)
+
+- Solid 2.0 (`solid-js` v2, SolidStart, SSR + server functions) + TypeScript + Vite.
+- **No agregues librerías UI, de iconos o de estado** que no sean compatibles con Solid 2.0. Ante la duda, implementa con SVG/Tailwind propio.
+- Estilos: **Tailwind CSS**. Identidad UNAM: azul marino `#002B7A` y oro `#C59B27`. Los tokens existen en `src/App.css` (`@theme`: `--color-navy`, `--color-gold` y sus escalas). **En código nuevo usa los tokens, no hex sueltos.** (Hay hex heredado; ver sección 10.)
+- Matemáticas: `katex` solo se importa en `components/MathTex.tsx`. Renderiza siempre con `<MathTex />` (o `MathText`, que lo envuelve). No importes KaTeX en otro lado.
+- Base de datos: MongoDB con el driver oficial `mongodb`, singleton cacheado en servidor. Sin `MONGODB_URI` cae a `MemoryStore` (solo desarrollo).
+- Auth propia: `node:crypto` `scrypt` + `jose` (JWT HS256, 7 días) en cookie `HttpOnly` `acierto_session`. **No agregues** proveedores de auth externos ni guardes tokens en `localStorage`.
+- Gestor de paquetes: **pnpm**. Scripts reales: `dev`, `build`, `start`, `serve`, `test`, `typecheck`, `lint`.
+  - `test` es `vitest` y corre en **modo watch** por defecto: usa `pnpm test --run` (o `pnpm vitest run`) para una pasada única.
+  - Typecheck: `pnpm typecheck` (`tsc --noEmit`). Lint: `pnpm lint` (`oxlint src`).
+
+## 3. Mobile-first y táctil
+
+El usuario objetivo usa **teléfonos Android de gama media/baja**.
+
+- Diseña primero para pantalla chica; verifica a ~360 px de ancho antes de pensar en escritorio.
+- Interacción **tap-to-select / tap-to-place**. **Prohibido HTML5 Drag-and-Drop** (`draggable`, `ondragstart`, `DataTransfer`, etc.). Hoy el código cumple (cero usos en `src/`): mantenlo así.
+- Objetivo táctil de al menos 44×44 px y nada que dependa de `hover` para funcionar. Esto es una **guía de diseño, no un invariante verificado**: el código tiene `touch-manipulation` y `min-h-*` pero también estilos `hover:` y no hay chequeo sistemático.
+- Mantén bajo el peso de JS/CSS por ruta: sin dependencias grandes, SVG ligero, sin animaciones costosas. Evita trabajo pesado en el hilo principal durante el reloj del diagnóstico/simulador.
+
+## 4. Rutas y acceso
+
+| Ruta                  | Propósito                                               | Acceso                                     |
+| --------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| `/`                   | Landing + embudo + selector de carrera                  | Pública                                    |
+| `/registro`, `/login` | Alta/ingreso; fusionan progreso de invitado             | Pública                                    |
+| `/ruta`               | Dashboard: heatmap, materias, lecciones, CTA de paywall | Requiere login                             |
+| `/diagnostico`        | 24 reactivos, 36 min, score + heatmap                   | Funciona como invitado; persiste con login |
+| `/leccion/[lessonId]` | Reproductor de 4 etapas                                 | Login; invitado solo lecciones `free`      |
+| `/repaso`             | Entrenador de errores (repetición espaciada)            | Funciona como invitado; persiste con login |
+| `/dev/motores`        | Playground de motores                                   | Solo desarrollo (ver deuda en sección 10)  |
+| `/[...404]`           | 404                                                     | Pública                                    |
+
+## 5. Contenido desacoplado de la UI
+
+**Principio:** agregar o editar curriculum = tocar archivos de datos TypeScript, no componentes. Los motores interactivos son genéricos y se alimentan de datos tipados. Si necesitas modificar un componente para meter contenido de una materia, extiende el schema o el motor de forma genérica.
+
+**Excepción conocida:** `/ruta` (`routes/ruta.tsx`) tiene secciones hardcodeadas por materia (Matemáticas, Español, Física, Química). Una materia nueva **sí requiere editarla** hasta que se refactorice a data-driven.
+
+### Anatomía de una micro-lección (5–8 min)
+
+Tipo `Lesson` en `src/types/content.ts`. Cuatro etapas, en este orden:
+
+1. **Intuición Visual:** manipulación directa antes de definiciones. Se implementa con _visuales de lección_ (p. ej. `ExponentVisualizer`, `AreaModelVisualizer`), que **no** son widgets reutilizables de `interactives/`.
+2. **Construcción Guiada:** `guided[]` (`GuidedStep`: 4 chips, `correctChip`, `chipFeedback[4]`).
+3. **Práctica Interactiva:** `practice[]` (MCQ con feedback forense) + `screens[]` renderizadas por `LessonScreenDeck` (se inserta después de Guided). Convención: **4 screens por lección** (las lecciones 1.1 y 1.2 de Matemáticas, anteriores a esta convención, no tienen).
+4. **Reto "Trampa UNAM":** `challenge[]` con redacción oficial y distractores capciosos; `unamNote` explica la trampa. Al aprobar registra XP (`completeLessonAction`); si falla, el concepto pasa a `/repaso` (`recordMistakeAction`).
+
+### Reglas de calidad pedagógica
+
+- **Cada inciso incorrecto lleva su propio feedback** (`optionFeedback[4]`, `chipFeedback`, `feedbackIfWrong`, `hintIfMisplaced`, `orderHint`). Nunca un genérico "Incorrecto". El feedback nombra el error exacto que llevó a ese distractor. Aplica a lecciones, práctica y retos. (El **diagnóstico** hoy no lo cumple; ver sección 10.)
+- Los distractores deben ser **errores reales y plausibles** (signo, jerarquía de operaciones, confundir conceptos), no opciones absurdas.
+- Todo reactivo debe poder resolverse **sin calculadora**. Si el cálculo es pesado, rediseña el reactivo o enseña el atajo de descarte.
+- El reto final imita el estilo oficial UNAM (redacción, longitud, tipo de trampa).
+- Español neutro de México, tono claro y directo para un estudiante de bachillerato.
+- `correctIndex` debe ser un índice válido de `options`, y cada arreglo de feedback debe tener la misma longitud que `options`.
+- Estas reglas de calidad **solo están parcialmente verificadas por tests** (ver sección 8): que el feedback sea realmente específico, sin calculadora o plausible depende de la revisión humana.
+
+### Motores interactivos (`src/components/interactives/`)
+
+Exportados hoy: cuatro widgets.
+
+| Widget                    | Materias previstas             | Schema                        | En uso hoy |
+| ------------------------- | ------------------------------ | ----------------------------- | ---------- |
+| `TextHighlighterWidget`   | Español, Literatura, Filosofía | `TextHighlighterScreenData`   | Español    |
+| `CategorySorterWidget`    | Todas                          | `CategorySorterScreenData`    | Sí         |
+| `TimelineCausalityWidget` | Hist. Universal, Hist. México  | `TimelineCausalityScreenData` | Demo/dev   |
+| `MapZoneSelectorWidget`   | Geografía, Historia            | `MapZoneSelectorScreenData`   | Demo/dev   |
+
+- Los widgets de Matemáticas/Física/Química (sliders, modelos de área) son **visuales de lección**, no widgets de este directorio. Si se reutilizan entre materias, conviene promoverlos a motor.
+- `LessonScreen` es una **unión discriminada** (`type`). `LessonScreenRenderer` hace el switch y monta el widget con `onComplete`; `LessonScreenDeck` lleva el avance por pantalla y emite `onAllComplete`.
+- Un widget nuevo requiere: tipo en `interactives.ts`, miembro en la unión, rama en `LessonScreenRenderer`, demo en `/dev/motores` y, idealmente, un test. **Hoy no existe ningún test de widgets**: si agregas el primero, deja el patrón documentado.
+- Los widgets son **puramente controlados por sus datos**: sin conocimiento de materia, lección ni usuario.
+- Timeline: reordenar con controles `↑`/`↓` y swap por tap. Sorter: tap-to-place (selecciona item, toca bucket).
+
+## 6. Checklist: agregar una materia nueva
+
+`SubjectId` es una tupla `const`. Haz **todos** estos pasos en el mismo cambio:
+
+1. Agregar el id a `SUBJECT_ORDER` y su entrada en `SUBJECTS` (`src/lib/catalog.ts`).
+2. Actualizar `DIAGNOSTIC_DISTRIBUTION` y `AREA_DISTRIBUTION`, respetando la distribución oficial (sección 9).
+3. Crear los archivos de datos de unidades/lecciones y registrar la materia en `CURRICULUM` (`src/data/curriculum.ts`).
+4. Marcar `free: true` solo en la(s) primera(s) lección(es) (1–2 por materia; las demás, de pago).
+5. **Editar `routes/ruta.tsx`**: agregar la sección de la materia (está hardcodeada).
+6. Agregar un archivo de test de validación de contenido para la materia (ver sección 8). Física es la materia que hoy no lo tiene: no repitas ese hueco.
+7. Verificar que `/ruta`, la lección y el paywall funcionan con la materia nueva.
+
+**Filosofía** pertenece a la distribución oficial del Área 4 y **no existe** en `SUBJECT_ORDER`, `SUBJECTS` ni en las distribuciones. Agregarla es trabajo pendiente (Fase 5).
+
+## 7. Datos, servidor y seguridad
+
+- Acceso a datos **solo** a través de `src/server/store.ts`. Los componentes y rutas no importan el driver de MongoDB (solo `server/db.ts`, `server/store.ts` y tipos en `types/db.ts`).
+- Funciones: usuarios (`findUserByEmail/ById`, `createUser`, `updateUserTarget`, `updateUserPlan`), progreso (`getOrCreateProgress`, `saveDiagnosticResult`, `recordMistake`, `reviewError`, `completeLesson`), checkout (`insertCheckoutIntent`, `findCheckoutIntent`, `markCheckoutPaid`). Si necesitas algo nuevo, agrégalo ahí con el mismo patrón.
+- Esquema (no lo cambies sin actualizar `src/types/db.ts`, `db.ts` e índices):
+  - `users`: índice único en `email`.
+  - `progress`: índice único en `userId`; `errorQueue` con `consecutiveCorrect`; **2 aciertos consecutivos sacan el reactivo de la cola**.
+  - `checkout_intents`: índices en `userId` y `createdAt`.
+- **Paywall, qué protege y qué no:** el servidor valida la **escritura** (`completeLessonAction` rechaza si `!lesson.free && user.plan !== 'convocatoria'`, y la migración de invitado también filtra). El bloqueo de UI es del cliente, y **el contenido de las lecciones viaja en el bundle del cliente**: el paywall no protege la lectura del contenido. No trates el contenido como secreto ni asumas que bloquear la UI basta. No existe `DEMO_MODE`; no lo introduzcas para saltarte el paywall.
+- **El diagnóstico se evalúa en servidor** (`saveDiagnostic` recalcula con `evaluateDiagnostic`; la fusión de invitado también). El cliente calcula solo para mostrar el resultado inmediato. Persiste enviando `answers`, nunca un score: no aceptes puntajes calculados por el cliente.
+- Nunca registres, imprimas ni devuelvas `passwordHash`, el JWT ni `AUTH_SECRET`.
+- `auth.ts` lee cookies con `getRequestEvent()`: solo funciona en contexto de servidor SolidStart. Llámalo desde server functions.
+- **Progreso de invitado:** vive en `sessionStorage` y se migra a MongoDB al registrarse/iniciar sesión (`mergeGuestPayload`). Cualquier cambio en la forma del progreso debe mantener compatibles ambos caminos.
+- **`errorQueue` en la fusión:** se deduplica por `questionId` dentro del payload y también contra lo guardado en servidor (`mergeMistakes`). Comportamiento a conocer: al migrar un error ya existente se **reinicia `consecutiveCorrect` a 0** (`resetStreak`).
+
+### Variables de entorno (las que el código lee hoy)
+
+| Variable      | Notas                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `MONGODB_URI` | Sin ella se usa `MemoryStore` (solo dev)                                                     |
+| `MONGODB_DB`  | Opcional; default `acierto_unam`                                                             |
+| `AUTH_SECRET` | ≥ 32 caracteres. Hay fallback de desarrollo con warning: **nunca** debe usarse en producción |
+
+Cuando se integre un proveedor de pagos, sus credenciales serán variables nuevas: documéntalas aquí en ese cambio. No hardcodees secretos ni subas `.env*` al repositorio.
+
+## 8. KaTeX y pruebas
+
+- Todo LaTeX dentro de strings TypeScript usa **`String.raw`**. Es frágil al copiar/pegar LaTeX crudo: revisa los escapes de `\` después de pegar.
+- Tests existentes: `espanol.test.tsx`, `matematicas.test.tsx`, `quimica.test.tsx`, `server/scoring.test.ts`. **Física no tiene test de contenido.**
+- Qué validan los tests de contenido: conteos de unidades/lecciones y orden, pertenencia `subject`/`unit`, lista exacta de lecciones gratis (Mate, Español, Química), 3 objetivos y `concept.body` > 80 caracteres, `guided` (4 chips, 4 feedbacks, `correctChip` en rango), `practice` y `challenge` (4 opciones, 4 feedbacks, `correctIndex` en rango; Español no valida `practice`), `unamNote` > 10, 4 screens por lección con `successExplanation` > 30, y por widget (targets, buckets, items, hints). La unicidad de `screen.id`/`token.id`/`item.id` solo se valida en Química.
+- **Lo que los tests NO garantizan:** que el feedback sea específico, "sin calculadora", distractores plausibles, estilo UNAM, tests de widgets, render de `/ruta` por materia, y que la distribución por área coincida con la tabla oficial (solo se valida que sume 120).
+- Antes de dar una tarea por terminada: `pnpm typecheck`, `pnpm lint` y `pnpm test --run`.
+
+## 9. Estructura oficial del examen (fuente de verdad)
+
+Total: 120 reactivos por área. Esta tabla viene de la especificación del producto. Si el código no coincide, **el código está mal** (ver sección 10); si tienes duda sobre el valor oficial, pregunta al dueño del proyecto antes de cambiar nada.
+
+| Materia         | Área 1 | Área 2 | Área 3 | Área 4 |
+| --------------- | ------ | ------ | ------ | ------ |
+| Matemáticas     | 26     | 24     | 24     | 22     |
+| Español         | 18     | 18     | 18     | 18     |
+| Física          | 16     | 12     | 10     | 10     |
+| Química         | 10     | 13     | 10     | 10     |
+| Biología        | 10     | 13     | 10     | 10     |
+| Hist. Universal | 10     | 10     | 14     | 10     |
+| Hist. de México | 10     | 10     | 14     | 10     |
+| Literatura      | 10     | 10     | 10     | 10     |
+| Geografía       | 10     | 10     | 10     | 10     |
+| Filosofía       | —      | —      | —      | 10     |
+
+Áreas: 1 = Ing./Físico-Matemáticas, 2 = Salud/Biológicas, 3 = Sociales, 4 = Humanidades y Artes. Al corregir `AREA_DISTRIBUTION`, agrega un test con los **valores exactos por materia y área**, no solo la suma.
+
+## 10. Estado verificado (snapshot 2026-12-03) y deuda conocida
+
+> Esta sección puede quedar desactualizada. Confirma en el código (`CURRICULUM`, `SUBJECT_ORDER`, tests) antes de apoyarte en ella.
+
+**Cobertura de contenido (`CURRICULUM` registra 4 materias):**
+
+| Materia     | Unidades | Lecciones | Screens               | Gratis                     | Test   |
+| ----------- | -------- | --------- | --------------------- | -------------------------- | ------ |
+| Matemáticas | 4        | 18        | 64 (16 lecciones × 4) | `mate-u1-l1`, `mate-u1-l2` | Sí     |
+| Español     | 6        | 12        | 48                    | `esp-u1-l1`, `esp-u1-l2`   | Sí     |
+| Física      | 5        | 10        | 40 (por construcción) | `fis-u1-l1`                | **No** |
+| Química     | 6        | 12        | 48                    | `quim-u1-l1`               | Sí     |
+
+`SUBJECT_ORDER` tiene 10 materias. Sin lecciones: Biología, Historia Universal, Historia de México, Literatura, Geografía y `habilidad-verbal` (esta última con `official: false` y ausente de las distribuciones). Filosofía no existe.
+
+**Construido:** landing, registro/login, `/ruta`, `/diagnostico`, `/leccion/[lessonId]`, `/repaso`, `/dev/motores`, 4 widgets, auth y MongoDB con fallback en memoria.
+
+**Deuda verificada (no la agraves):**
+
+1. **`AREA_DISTRIBUTION` no coincide con la sección 9** (suma 120 pero con valores distintos; p. ej. Área 4 Mate 12 vs 22, y falta Filosofía). Afecta el puntaje proyectado. Corregir hacia la sección 9 + test exacto.
+2. **El diagnóstico no cumple el diferenciador forense:** usa una `explanation` única y genera `Incorrecto. ${explanation}` para todo distractor (`lib/scoring.ts`). El objetivo es feedback por inciso.
+3. **`/dev/motores` es accesible en producción:** solo se oculta el enlace del footer (`import.meta.env.DEV` en `AppShell.tsx`). Falta un guard en la ruta.
+4. **Hex hardcodeado** fuera de los tokens (`Brand.tsx`, `AreaModelVisualizer.tsx`, `ExponentVisualizer.tsx`, `ScoreGauge.tsx`, `MapZoneSelectorWidget.tsx`, `Document.tsx`, `catalog.ts`). Migrar a tokens al tocar cada archivo.
+5. **`/ruta` hardcodeada por materia** (ver sección 5).
+6. **Física sin test de contenido;** Mate/Español sin unicidad de `token.id`/`item.id`; sin tests de widgets.
+7. **Checkout:** `checkout.ts` solo genera referencias OXXO/SPEI y no hay webhook ni SDK de proveedor. `markCheckoutPaid` se llama manualmente/placeholder. Nunca marques un pago como `paid` desde el cliente.
+8. **Materias sin contenido ni tests,** y Filosofía ausente del catálogo.
+
+## 11. Roadmap
+
+- Fase 1: motores reutilizables + `/dev/motores` (hecho).
+- Fase 2: Español completo (6 unidades, 12 lecciones: construido).
+- Fase 3: Matemáticas completo (Álgebra, Funciones/Trigonometría, Geometría Analítica, Cálculo). Hoy hay 4 unidades / 18 lecciones.
+- Fase 4: Ciencias. Física y Química construidas; **Biología pendiente**.
+- Fase 5: Humanidades y Sociales (Hist. Universal, Hist. de México, Geografía, Literatura, Filosofía).
+- Fase 6: Simulador oficial de 120 reactivos con reloj de 3 h + webhooks reales de Stripe México / Mercado Pago + landing pages SEO (Calculadora de Aciertos).
+
+## 12. Cómo trabajar en este repo
+
+- Cambios pequeños y enfocados. Si una tarea toca schema + UI + datos, hazla en pasos coherentes y verificables.
+- Antes de agregar una dependencia: ¿es compatible con Solid 2.0, SSR y pesa poco para móvil? Si no, no la agregues.
+- Reutiliza los motores y tipos existentes antes de crear algo nuevo.
+- Mantén el contenido en archivos de datos y la UI genérica.
+- "Terminado" significa: `typecheck`, `lint` y `test --run` pasan; funciona en móvil (~360 px) con tap; el feedback por inciso está completo.
+- Si un requisito del producto contradice el código existente, señálalo explícitamente en lugar de elegir en silencio.
