@@ -1,0 +1,512 @@
+import type { CurriculumUnit } from '../../../types/curriculum';
+import { challenge, guided, item, sorterScreen, t, textScreen } from './shared';
+
+export const UNIT: CurriculumUnit = {
+  id: 'fis-u4',
+  subject: 'fisica',
+  order: 4,
+  title: 'Unidad 4 · Termodinámica y Fluidos',
+  description:
+    'Temperatura, calor, cambios de fase, leyes de la termodinámica, densidad, presión, Pascal y Arquímedes.',
+  lessons: [
+    {
+      id: 'fis-u4-l1',
+      subject: 'fisica',
+      order: 7,
+      title: 'Temperatura, calor específico, cambios de fase y Termodinámica',
+      subtitle:
+        'Convierte temperaturas, calcula calor y distingue calor sensible de calor latente.',
+      unit: 'Unidad 4 · Termodinámica y Fluidos',
+      minutes: 22,
+      xp: 90,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Convertir temperaturas entre Celsius, Kelvin y Fahrenheit.',
+        'Calcular calor específico con Q = mcΔT.',
+        'Reconocer que la temperatura permanece constante durante un cambio de fase.',
+      ],
+      concept: {
+        title: 'Calor y temperatura no son lo mismo',
+        body: 'La temperatura mide la energía cinética promedio de las partículas; el calor es energía transferida por diferencia de temperatura. Para convertir Celsius a Kelvin se usa K = °C + 273. El calor sensible se calcula con Q = mcΔT. Durante un cambio de fase, la temperatura permanece constante aunque se agregue o retire calor, porque la energía se usa para cambiar el arreglo de las partículas. La primera ley de la termodinámica expresa la conservación de la energía: ΔU = Q − W.',
+        examples: [
+          {
+            tex: String.raw`27^\circ\text{C}+273=300\,\text{K}`,
+            caption: 'La escala Kelvin se obtiene sumando 273 a la temperatura Celsius.',
+          },
+          {
+            tex: String.raw`Q=mc\Delta T`,
+            caption: 'El calor sensible depende de la masa, el calor específico y el cambio de temperatura.',
+          },
+        ],
+      },
+      guided: [
+        guided(
+          'u4l1-g1',
+          'Paso 1 · Convierte a Kelvin',
+          String.raw`¿A cuántos kelvin equivalen $27^\circ\text{C}$?`,
+          ['300 K', '246 K', '27 K', '327 K'],
+          0,
+          [
+            '¡Correcto! K = 27 + 273 = 300 K.',
+            '246 K sale de restar 273 en lugar de sumarlo.',
+            '27 K confunde directamente Celsius con Kelvin.',
+            '327 K sale de sumar 300 en lugar de 273.',
+          ],
+        ),
+        guided(
+          'u4l1-g2',
+          'Paso 2 · Calor sensible',
+          String.raw`¿Cuánto calor se requiere para elevar $5^\circ\text{C}$ la temperatura de $2\,\text{kg}$ de una sustancia con $c=1000\,\text{J/(kg}\cdot^\circ\text{C)}$?`,
+          ['10 000 J', '10 J', '2000 J', '5000 J'],
+          0,
+          [
+            '¡Correcto! Q = mcΔT = (2)(1000)(5) = 10 000 J.',
+            '10 J sale de omitir masa y calor específico.',
+            '2000 J sale de multiplicar solo masa por calor específico.',
+            '5000 J sale de multiplicar masa por ΔT y omitir c.',
+          ],
+        ),
+        guided(
+          'u4l1-g3',
+          'Paso 3 · Cambio de fase',
+          'Mientras el agua hierve a presión normal, ¿qué ocurre con su temperatura?',
+          [
+            'Permanece constante',
+            'Aumenta sin límite',
+            'Disminuye lentamente',
+            'Se vuelve cero',
+          ],
+          0,
+          [
+            '¡Correcto! Durante el cambio de fase la temperatura permanece en 100 °C hasta que toda el agua se evapora.',
+            'El calor adicional se usa para cambiar de fase, no para aumentar la temperatura.',
+            'La temperatura no disminuye mientras se agrega calor a presión constante.',
+            'La temperatura no se vuelve cero; se mantiene en el punto de ebullición.',
+          ],
+        ),
+      ],
+      practice: [
+        {
+          id: 'fis-u4-l1-p1',
+          subject: 'fisica',
+          topic: 'Conversión de temperatura',
+          prompt: String.raw`¿A cuántos kelvin equivalen $20^\circ\text{C}$?`,
+          options: ['293 K', '253 K', '20 K', '320 K'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! K = 20 + 273 = 293 K.',
+            '253 K sale de restar 273.',
+            '20 K confunde Celsius con Kelvin.',
+            '320 K sale de sumar 300 en lugar de 273.',
+          ],
+          explanation: 'K = °C + 273 = 20 + 273 = 293 K.',
+        },
+        {
+          id: 'fis-u4-l1-p2',
+          subject: 'fisica',
+          topic: 'Calor específico',
+          prompt: String.raw`¿Cuánto calor se necesita para calentar $0.5\,\text{kg}$ de una sustancia con $c=2000\,\text{J/(kg}\cdot^\circ\text{C)}$ en $10^\circ\text{C}$?`,
+          options: ['10 000 J', '1000 J', '20 000 J', '5000 J'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! Q = (0.5)(2000)(10) = 10 000 J.',
+            '1000 J sale de multiplicar solo masa por calor específico.',
+            '20 000 J duplica el resultado o usa 1 kg en lugar de 0.5 kg.',
+            '5000 J usa la mitad del cambio de temperatura.',
+          ],
+          explanation: 'Q = mcΔT = 0.5 × 2000 × 10 = 10 000 J.',
+        },
+        {
+          id: 'fis-u4-l1-p3',
+          subject: 'fisica',
+          topic: 'Cambios de fase',
+          prompt:
+            'Mientras una olla con agua está en ebullición a presión normal, la temperatura del agua…',
+          options: [
+            'Se mantiene cerca de 100 °C',
+            'Aumenta de forma constante',
+            'Baja a 0 °C',
+            'Depende solo de la masa',
+          ],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! En el cambio de fase líquido-vapor la temperatura se mantiene en el punto de ebullición.',
+            'El calor adicional se usa para evaporar el agua, no para elevar más su temperatura.',
+            'La temperatura no baja mientras se sigue calentando.',
+            'La masa no cambia el punto de ebullición a presión constante.',
+          ],
+          explanation:
+            'Durante el cambio de fase la energía se usa para romper interacciones entre partículas; la temperatura permanece constante.',
+        },
+      ],
+      challenge: challenge(
+        'fis-u4-l1-r1',
+        'Calor específico del agua · Trampa UNAM',
+        String.raw`¿Cuánto calor se necesita para calentar $2\,\text{kg}$ de agua de $20^\circ\text{C}$ a $70^\circ\text{C}$? Usa $c=4186\,\text{J/(kg}\cdot^\circ\text{C)}$.`,
+        ['418 600 J', '8372 J', '209 300 J', '4186 J'],
+        0,
+        [
+          '¡Correcto! ΔT = 50 °C; Q = (2)(4186)(50) = 418 600 J.',
+          '8372 J solo multiplica masa por calor específico; falta ΔT.',
+          '209 300 J usa 1 kg en lugar de 2 kg o la mitad de ΔT.',
+          '4186 J es el calor específico, no el calor total.',
+        ],
+        'Primero calcula ΔT = 70 − 20 = 50 °C. Después Q = mcΔT = 2 × 4186 × 50 = 418 600 J.',
+        'Trampa UNAM: no confundas el calor específico con el calor total. Debes multiplicar masa, calor específico y cambio de temperatura.',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'fis-u4-l1-s1',
+          subject: 'fisica',
+          contextLabel: 'Física · Cambio de fase',
+          instruction:
+            'Toca las dos ideas que describen lo que ocurre durante un cambio de fase.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa idea no describe un cambio de fase. Durante la fusión o ebullición se agrega calor sin que la temperatura cambie.',
+          successExplanation:
+            '¡Correcto! Durante un cambio de fase la temperatura permanece constante aunque se siga agregando calor.',
+          tokens: [
+            t('t1', 'Durante'),
+            t('t2', 'un'),
+            t('t3', 'cambio'),
+            t('t4', 'de'),
+            t('t5', 'fase,'),
+            t('t6', 'la temperatura permanece constante', true),
+            t('t7', 'aunque'),
+            t('t8', 'se siga agregando calor', true),
+            t('t9', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'fis-u4-l1-s2',
+          subject: 'fisica',
+          contextLabel: 'Física · Calor sensible y latente',
+          instruction:
+            'Clasifica cada situación según corresponda a calor sensible o calor latente.',
+          successExplanation:
+            '¡Excelente! El calor sensible cambia la temperatura; el calor latente produce un cambio de fase sin cambiar la temperatura.',
+          buckets: [
+            { id: 'b1', title: 'Calor sensible', subtitle: 'Cambia T' },
+            { id: 'b2', title: 'Calor latente', subtitle: 'Cambia de fase' },
+          ],
+          items: [
+            item('i1', 'Aumenta la temperatura de una sustancia', 'b1', 'El cambio de temperatura indica calor sensible.'),
+            item('i2', 'Funde hielo a 0 °C', 'b2', 'El hielo cambia de fase sin cambiar su temperatura.'),
+            item('i3', 'Se calcula con Q = mcΔT', 'b1', 'La fórmula incluye el cambio de temperatura.'),
+            item('i4', 'Evapora agua a 100 °C', 'b2', 'El agua cambia de líquido a vapor a temperatura constante.'),
+            item('i5', 'Calentar agua de 20 °C a 30 °C', 'b1', 'La temperatura cambia; es calor sensible.'),
+            item('i6', 'Fundir un cubo de hielo', 'b2', 'La fusión es un cambio de fase.',),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'fis-u4-l1-s3',
+          subject: 'fisica',
+          contextLabel: 'Física · Primera ley de la termodinámica',
+          instruction:
+            'Toca las dos ideas que expresa la primera ley de la termodinámica.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa expresión no corresponde a la primera ley. Busca la conservación de la energía y la relación ΔU = Q − W.',
+          successExplanation:
+            '¡Correcto! La primera ley establece la conservación de la energía: ΔU = Q − W.',
+          tokens: [
+            t('t1', 'La'),
+            t('t2', 'primera'),
+            t('t3', 'ley'),
+            t('t4', 'de'),
+            t('t5', 'la'),
+            t('t6', 'termodinámica'),
+            t('t7', 'establece'),
+            t('t8', 'que la energía se conserva', true),
+            t('t9', ':'),
+            t('t10', 'ΔU = Q − W', true),
+            t('t11', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'fis-u4-l1-s4',
+          subject: 'fisica',
+          contextLabel: 'Física · Leyes de la termodinámica',
+          instruction:
+            'Clasifica cada enunciado según la ley de la termodinámica a la que pertenece.',
+          successExplanation:
+            '¡Bien! La ley cero trata el equilibrio térmico; la primera, la conservación de la energía; la segunda, la dirección de los procesos y la entropía.',
+          buckets: [
+            { id: 'b1', title: 'Ley cero', subtitle: 'Equilibrio térmico' },
+            { id: 'b2', title: 'Primera ley', subtitle: 'Conservación de energía' },
+            { id: 'b3', title: 'Segunda ley', subtitle: 'Entropía y dirección' },
+          ],
+          items: [
+            item('i1', 'Dos cuerpos en contacto alcanzan la misma temperatura', 'b1', 'Ese es el equilibrio térmico de la ley cero.'),
+            item('i2', 'La energía no se crea ni se destruye, solo se transforma', 'b2', 'Es la conservación de la energía de la primera ley.'),
+            item('i3', 'La entropía del universo aumenta en un proceso real', 'b3', 'La segunda ley describe la dirección de los procesos.'),
+            item('i4', 'El calor fluye del cuerpo caliente al frío', 'b3', 'La segunda ley establece el sentido espontáneo del flujo de calor.'),
+            item('i5', 'ΔU = Q − W', 'b2', 'Es la expresión matemática de la primera ley.'),
+            item('i6', 'Si dos cuerpos están en equilibrio con un tercero, están entre sí', 'b1', 'Es el principio de la ley cero.'),
+          ],
+        }),
+      ],
+    },
+    {
+      id: 'fis-u4-l2',
+      subject: 'fisica',
+      order: 8,
+      title: 'Hidrostática: Densidad, Presión, Pascal y Arquímedes',
+      subtitle:
+        'Calcula densidad, presión hidrostática, ventaja mecánica y empuje.',
+      unit: 'Unidad 4 · Termodinámica y Fluidos',
+      minutes: 22,
+      xp: 90,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Calcular densidad y presión hidrostática.',
+        'Aplicar el principio de Pascal en una prensa hidráulica.',
+        'Determinar el empuje de Arquímedes y predecir si un cuerpo flota.',
+      ],
+      concept: {
+        title: 'Los fluidos empujan y transmiten presión',
+        body: 'La densidad relaciona masa y volumen: ρ = m/V. La presión hidrostática depende de la profundidad: P = ρgh. El principio de Pascal dice que un cambio de presión se transmite igual en todo el fluido; en una prensa hidráulica se cumple F₁/A₁ = F₂/A₂. El empuje de Arquímedes es igual al peso del fluido desalojado: E = ρ_líq V_desp g. Un cuerpo flota si su densidad es menor que la del líquido.',
+        examples: [
+          {
+            tex: String.raw`\rho=\frac{m}{V}=\frac{200\,\text{g}}{100\,\text{cm}^3}=2\,\text{g/cm}^3`,
+            caption: 'La densidad se obtiene dividiendo masa entre volumen.',
+          },
+          {
+            tex: String.raw`P=\rho gh=(1000)(10)(2)=20\,000\,\text{Pa}`,
+            caption: 'La presión hidrostática aumenta con la profundidad.',
+          },
+        ],
+      },
+      guided: [
+        guided(
+          'u4l2-g1',
+          'Paso 1 · Calcula densidad',
+          String.raw`Un cuerpo de $200\,\text{g}$ ocupa $100\,\text{cm}^3$. ¿Cuál es su densidad?`,
+          [
+            String.raw`$2\,\text{g/cm}^3$`,
+            String.raw`$0.5\,\text{g/cm}^3$`,
+            String.raw`$200\,\text{g/cm}^3$`,
+            String.raw`$20\,000\,\text{g/cm}^3$`,
+          ],
+          0,
+          [
+            '¡Correcto! ρ = m/V = 200/100 = 2 g/cm³.',
+            '0.5 sale de dividir volumen entre masa.',
+            '200 g/cm³ deja la masa sin dividir entre el volumen.',
+            '20 000 sale de multiplicar los datos.',
+          ],
+        ),
+        guided(
+          'u4l2-g2',
+          'Paso 2 · Presión hidrostática',
+          String.raw`¿Cuál es la presión a $2\,\text{m}$ de profundidad en agua con $\rho=1000\,\text{kg/m}^3$ y $g=10\,\text{m/s}^2$?`,
+          ['20 000 Pa', '2000 Pa', '500 Pa', '20 Pa'],
+          0,
+          [
+            '¡Correcto! P = ρgh = (1000)(10)(2) = 20 000 Pa.',
+            '2000 Pa omite la profundidad o usa h = 0.2 m.',
+            '500 Pa divide la densidad entre la profundidad.',
+            '20 Pa confunde unidades y omite factores.',
+          ],
+        ),
+        guided(
+          'u4l2-g3',
+          'Paso 3 · Prensa hidráulica',
+          String.raw`En una prensa, $F_1=100\,\text{N}$, $A_1=0.01\,\text{m}^2$ y $A_2=0.1\,\text{m}^2$. ¿Cuál es $F_2$?`,
+          ['1000 N', '10 N', '100 N', '10 000 N'],
+          0,
+          [
+            '¡Correcto! F₂ = F₁(A₂/A₁) = 100(0.1/0.01) = 1000 N.',
+            '10 N divide en lugar de multiplicar por la razón de áreas.',
+            '100 N conserva la fuerza sin aprovechar la ventaja mecánica.',
+            '10 000 N invierte la razón de áreas.',
+          ],
+        ),
+      ],
+      practice: [
+        {
+          id: 'fis-u4-l2-p1',
+          subject: 'fisica',
+          topic: 'Densidad',
+          prompt: String.raw`Una masa de $0.5\,\text{kg}$ ocupa $0.002\,\text{m}^3$. ¿Cuál es su densidad?`,
+          options: [
+            String.raw`$250\,\text{kg/m}^3$`,
+            String.raw`$0.004\,\text{kg/m}^3$`,
+            String.raw`$500\,\text{kg/m}^3$`,
+            String.raw`$2000\,\text{kg/m}^3$`,
+          ],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! ρ = 0.5/0.002 = 250 kg/m³.',
+            '0.004 sale de multiplicar masa por volumen.',
+            '500 kg/m³ usa el doble de la masa o divide entre 0.001.',
+            '2000 kg/m³ divide volumen entre masa.',
+          ],
+          explanation: 'ρ = m/V = 0.5 ÷ 0.002 = 250 kg/m³.',
+        },
+        {
+          id: 'fis-u4-l2-p2',
+          subject: 'fisica',
+          topic: 'Presión hidrostática',
+          prompt: String.raw`¿Cuál es la presión a $3\,\text{m}$ de profundidad en un líquido con $\rho=800\,\text{kg/m}^3$ y $g=10\,\text{m/s}^2$?`,
+          options: ['24 000 Pa', '2400 Pa', '8000 Pa', '240 Pa'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! P = (800)(10)(3) = 24 000 Pa.',
+            '2400 Pa omite un factor de 10 en la profundidad.',
+            '8000 Pa usa solo densidad por g y omite la profundidad.',
+            '240 Pa omite dos factores de 10.',
+          ],
+          explanation: 'P = ρgh = 800 × 10 × 3 = 24 000 Pa.',
+        },
+        {
+          id: 'fis-u4-l2-p3',
+          subject: 'fisica',
+          topic: 'Principio de Arquímedes',
+          prompt: String.raw`Un objeto desaloja $0.002\,\text{m}^3$ de agua con $\rho=1000\,\text{kg/m}^3$ y $g=10\,\text{m/s}^2$. ¿Qué empuje recibe?`,
+          options: ['20 N', '2 N', '200 N', '0.02 N'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! E = (1000)(0.002)(10) = 20 N.',
+            '2 N omite la densidad o un factor de 10.',
+            '200 N usa un volumen diez veces mayor.',
+            '0.02 N divide en lugar de multiplicar.',
+          ],
+          explanation: 'E = ρ_líq V_desp g = 1000 × 0.002 × 10 = 20 N.',
+        },
+      ],
+      challenge: challenge(
+        'fis-u4-l2-r1',
+        'Empuje de Arquímedes · Trampa UNAM',
+        String.raw`Un bloque de volumen $0.001\,\text{m}^3$ se sumerge por completo en agua ($\rho=1000\,\text{kg/m}^3$). Con $g=10\,\text{m/s}^2$, ¿qué empuje recibe?`,
+        ['10 N', '1 N', '100 N', '0 N'],
+        0,
+        [
+          '¡Correcto! E = 1000 × 0.001 × 10 = 10 N.',
+          '1 N omite la gravedad o usa un volumen diez veces menor.',
+          '100 N usa un volumen de 0.01 m³.',
+          'El empuje no es cero porque el bloque desplaza agua.',
+        ],
+        'El empuje es el peso del agua desalojada: E = ρVg = 1000 × 0.001 × 10 = 10 N.',
+        'Trampa UNAM: usa el volumen del fluido desalojado, no la masa del bloque ni su peso. El empuje depende de la densidad del líquido.',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'fis-u4-l2-s1',
+          subject: 'fisica',
+          contextLabel: 'Física · Presión hidrostática',
+          instruction:
+            'Toca los dos factores que determinan la presión hidrostática además de la gravedad.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Ese factor no aparece en P = ρgh. La presión hidrostática depende de la densidad del líquido y de la profundidad.',
+          successExplanation:
+            '¡Correcto! La presión hidrostática depende de la densidad del líquido y de la profundidad: P = ρgh.',
+          tokens: [
+            t('t1', 'La'),
+            t('t2', 'presión'),
+            t('t3', 'hidrostática'),
+            t('t4', 'depende'),
+            t('t5', 'de'),
+            t('t6', 'la'),
+            t('t7', 'densidad del líquido', true),
+            t('t8', ','),
+            t('t9', 'la'),
+            t('t10', 'gravedad'),
+            t('t11', 'y'),
+            t('t12', 'la'),
+            t('t13', 'profundidad', true),
+            t('t14', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'fis-u4-l2-s2',
+          subject: 'fisica',
+          contextLabel: 'Física · Magnitudes de fluidos',
+          instruction:
+            'Clasifica cada definición o unidad según la magnitud física correspondiente.',
+          successExplanation:
+            '¡Excelente! Densidad es masa entre volumen, presión es fuerza entre área y empuje es una fuerza igual al peso del fluido desalojado.',
+          buckets: [
+            { id: 'b1', title: 'Densidad', subtitle: 'm/V' },
+            { id: 'b2', title: 'Presión', subtitle: 'F/A' },
+            { id: 'b3', title: 'Empuje', subtitle: 'Fuerza de flotación' },
+          ],
+          items: [
+            item('i1', 'Masa entre volumen', 'b1', 'Es la definición de densidad.'),
+            item('i2', 'Fuerza entre área', 'b2', 'Es la definición de presión.'),
+            item('i3', 'Peso del líquido desalojado', 'b3', 'Es el empuje de Arquímedes.'),
+            item('i4', 'kg/m³', 'b1', 'El kilogramo por metro cúbico es una unidad de densidad.'),
+            item('i5', 'Pa', 'b2', 'El pascal es la unidad de presión.'),
+            item('i6', 'N', 'b3', 'El empuje es una fuerza y se mide en newtons.'),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'fis-u4-l2-s3',
+          subject: 'fisica',
+          contextLabel: 'Física · Prensa hidráulica',
+          instruction:
+            'Toca las dos partes de la prensa que explican la ventaja mecánica.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa parte no explica la multiplicación de la fuerza. En una prensa hidráulica, una fuerza pequeña actúa sobre un área pequeña y se transmite a un área mayor.',
+          successExplanation:
+            '¡Correcto! Una fuerza pequeña en un pistón de área pequeña produce una fuerza mayor en el pistón de área mayor.',
+          tokens: [
+            t('t1', 'En'),
+            t('t2', 'una'),
+            t('t3', 'prensa'),
+            t('t4', 'hidráulica,'),
+            t('t5', 'una'),
+            t('t6', 'fuerza'),
+            t('t7', 'pequeña'),
+            t('t8', 'en'),
+            t('t9', 'un'),
+            t('t10', 'pistón de área pequeña', true),
+            t('t11', 'produce'),
+            t('t12', 'una'),
+            t('t13', 'fuerza'),
+            t('t14', 'mayor'),
+            t('t15', 'en'),
+            t('t16', 'el'),
+            t('t17', 'pistón de área mayor', true),
+            t('t18', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'fis-u4-l2-s4',
+          subject: 'fisica',
+          contextLabel: 'Física · Flotación',
+          instruction:
+            'Clasifica cada cuerpo según su densidad relativa al líquido en el que se coloca.',
+          successExplanation:
+            '¡Bien! Si la densidad del cuerpo es menor que la del líquido, flota; si es mayor, se hunde; si es igual, queda en equilibrio sumergido.',
+          buckets: [
+            { id: 'b1', title: 'Flota', subtitle: 'ρ_cuerpo < ρ_líquido' },
+            { id: 'b2', title: 'Se hunde', subtitle: 'ρ_cuerpo > ρ_líquido' },
+            { id: 'b3', title: 'Equilibrio', subtitle: 'ρ_cuerpo = ρ_líquido' },
+          ],
+          items: [
+            item('i1', 'Objeto de 900 kg/m³ en agua de 1000 kg/m³', 'b1', 'Su densidad es menor que la del agua.'),
+            item('i2', 'Objeto de 1200 kg/m³ en agua de 1000 kg/m³', 'b2', 'Su densidad es mayor que la del agua.'),
+            item('i3', 'Objeto de 1000 kg/m³ en agua de 1000 kg/m³', 'b3', 'Las densidades son iguales.'),
+            item('i4', 'Corcho en agua', 'b1', 'El corcho es menos denso que el agua.'),
+            item('i5', 'Moneda metálica en agua', 'b2', 'El metal es más denso que el agua.'),
+            item('i6', 'Globo de aceite sumergido en aceite', 'b3', 'Si tiene la misma densidad, permanece en equilibrio.'),
+          ],
+        }),
+      ],
+    },
+  ],
+};

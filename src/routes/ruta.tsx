@@ -99,12 +99,17 @@ function Dashboard(props: { user: PublicUser }) {
   const mathUnits = createMemo(() => getSubjectUnits('matematicas'));
   const espanolLessons = createMemo(() => getSubjectLessons('espanol'));
   const espanolUnits = createMemo(() => getSubjectUnits('espanol'));
+  const fisicaLessons = createMemo(() => getSubjectLessons('fisica'));
+  const fisicaUnits = createMemo(() => getSubjectUnits('fisica'));
 
   const mathDone = createMemo(
     () => mathLessons().filter((lesson) => completed().has(lesson.id)).length,
   );
   const espanolDone = createMemo(
     () => espanolLessons().filter((lesson) => completed().has(lesson.id)).length,
+  );
+  const fisicaDone = createMemo(
+    () => fisicaLessons().filter((lesson) => completed().has(lesson.id)).length,
   );
 
   function openLesson(lesson: CurriculumLesson) {
@@ -489,34 +494,103 @@ function Dashboard(props: { user: PublicUser }) {
             }}
           </For>
         </div>
-
-        <Show when={!isPaid()}>
-          <div class="mt-5 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p class="text-sm font-bold text-navy">
-                Desbloquea Matemáticas, Español y todas las materias
-              </p>
-              <p class="mt-0.5 text-xs leading-5 text-slate-600">
-                Pase de Convocatoria UNAM por {formatMXN(699)} MXN, pago único
-                hasta el día de tu examen.
-              </p>
-            </div>
-            <button
-              type="button"
-              class="btn-gold btn-sm shrink-0"
-              onClick={() => setPaywallOpen(true)}
-            >
-              <IconSparkles size={15} /> Ver el pase
-            </button>
-          </div>
-        </Show>
       </section>
+
+      <section id="unidad-fisica" class="mt-10 scroll-mt-24">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="section-eyebrow">
+              <IconGraduation size={13} /> Currículo de Física
+            </p>
+            <h2 class="font-display text-xl font-bold text-navy">
+              Física: {fisicaLessons().length} lecciones
+            </h2>
+            <p class="text-xs text-slate-500">
+              La lección 1.1 es gratis. De la 1.2 a la Unidad 5 se desbloquea
+              con el Pase de Convocatoria.
+            </p>
+          </div>
+          <span class="badge-gold">
+            {fisicaDone()} de {fisicaLessons().length} completadas
+          </span>
+        </div>
+
+        <div class="space-y-5">
+          <For each={fisicaUnits()}>
+            {(unit) => {
+              const unitDone = createMemo(
+                () =>
+                  unit.lessons.filter((lesson) => completed().has(lesson.id))
+                    .length,
+              );
+
+              return (
+                <div>
+                  <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <p class="section-eyebrow">
+                      <IconGraduation size={13} /> {unit.title}
+                    </p>
+                    <span class="text-[10px] font-semibold text-slate-400">
+                      {unitDone()} de {unit.lessons.length}
+                    </span>
+                  </div>
+                  <p class="mb-2 text-xs leading-5 text-slate-500">
+                    {unit.description}
+                  </p>
+                  <div class="space-y-2">
+                    <For each={unit.lessons}>
+                      {(lesson) => {
+                        const done = createMemo(() =>
+                          completed().has(lesson.id),
+                        );
+                        const locked = createMemo(
+                          () => !lesson.free && !isPaid() && !done(),
+                        );
+
+                        return (
+                          <LessonRow
+                            lesson={lesson}
+                            done={done()}
+                            locked={locked()}
+                            onOpen={() => openLesson(lesson)}
+                          />
+                        );
+                      }}
+                    </For>
+                  </div>
+                </div>
+              );
+            }}
+          </For>
+        </div>
+      </section>
+
+      <Show when={!isPaid()}>
+        <div class="mt-5 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-sm font-bold text-navy">
+              Desbloquea Matemáticas, Español, Física y todas las materias
+            </p>
+            <p class="mt-0.5 text-xs leading-5 text-slate-600">
+              Pase de Convocatoria UNAM por {formatMXN(699)} MXN, pago único
+              hasta el día de tu examen.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn-gold btn-sm shrink-0"
+            onClick={() => setPaywallOpen(true)}
+          >
+            <IconSparkles size={15} /> Ver el pase
+          </button>
+        </div>
+      </Show>
 
       <PaywallDialog
         open={paywallOpen()}
         onClose={() => setPaywallOpen(false)}
         onUnlocked={() => setPaywallOpen(false)}
-        reason="Con el Pase de Convocatoria desbloqueas todo el currículo de Matemáticas y Español, las demás materias del examen y el entrenador de errores completo."
+        reason="Con el Pase de Convocatoria desbloqueas todo el currículo de Matemáticas, Español, Física, las demás materias del examen y el entrenador de errores completo."
       />
     </main>
   );

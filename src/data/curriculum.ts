@@ -9,6 +9,7 @@ import { MATH_UNIT_2 } from './subjects/matematicas-unit2';
 import { MATH_UNIT_3 } from './subjects/matematicas-unit3';
 import { MATH_UNIT_4 } from './subjects/matematicas-unit4';
 import { ESPANOL_LESSONS, ESPANOL_UNITS } from './subjects/espanol';
+import { FISICA_LESSONS, FISICA_UNITS } from './subjects/fisica';
 
 /**
  * Las seis lecciones originales de Matemáticas conservan su arreglo para no
@@ -49,9 +50,16 @@ const ESPANOL_SUBJECT: CurriculumSubject = {
   lessons: ESPANOL_LESSONS,
 };
 
+const FISICA_SUBJECT: CurriculumSubject = {
+  id: 'fisica',
+  units: FISICA_UNITS,
+  lessons: FISICA_LESSONS,
+};
+
 export const CURRICULUM: CurriculumSubject[] = [
   MATH_SUBJECT,
   ESPANOL_SUBJECT,
+  FISICA_SUBJECT,
 ];
 
 export const ALL_LESSONS: CurriculumLesson[] = CURRICULUM.flatMap(
