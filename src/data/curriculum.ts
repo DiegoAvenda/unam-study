@@ -6,12 +6,14 @@ import type {
 } from '../types/curriculum';
 import { LESSONS } from './lessons';
 import { MATH_UNIT_2 } from './subjects/matematicas-unit2';
+import { MATH_UNIT_3 } from './subjects/matematicas-unit3';
+import { MATH_UNIT_4 } from './subjects/matematicas-unit4';
 import { ESPANOL_LESSONS, ESPANOL_UNITS } from './subjects/espanol';
 
 /**
  * Las seis lecciones originales de Matemáticas conservan su arreglo para no
- * alterar las pruebas de contenido existentes. La Unidad 2 se registra desde
- * su propio módulo y ambas se combinan en el currículo general.
+ * alterar las pruebas de contenido existentes. Las unidades 2, 3 y 4 se
+ * registran desde sus propios módulos y se combinan en el currículo general.
  */
 export const MATH_REGISTERED: CurriculumLesson[] = LESSONS.map((lesson) => ({
   ...lesson,
@@ -31,11 +33,13 @@ export const MATH_UNIT: CurriculumUnit = {
 export const MATH_LESSONS: CurriculumLesson[] = [
   ...MATH_REGISTERED,
   ...MATH_UNIT_2.lessons,
+  ...MATH_UNIT_3.lessons,
+  ...MATH_UNIT_4.lessons,
 ];
 
 const MATH_SUBJECT: CurriculumSubject = {
   id: 'matematicas',
-  units: [MATH_UNIT, MATH_UNIT_2],
+  units: [MATH_UNIT, MATH_UNIT_2, MATH_UNIT_3, MATH_UNIT_4],
   lessons: MATH_LESSONS,
 };
 

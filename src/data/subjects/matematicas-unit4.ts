@@ -1,0 +1,897 @@
+import type { CurriculumUnit } from '../../types/curriculum';
+import {
+  challenge,
+  guided,
+  item,
+  sorterScreen,
+  t,
+  textScreen,
+} from './math-shared';
+
+export const MATH_UNIT_4: CurriculumUnit = {
+  id: 'mate-u4',
+  subject: 'matematicas',
+  order: 4,
+  title: 'Unidad 4 · Cálculo Diferencial e Integral',
+  description:
+    'Límites, indeterminaciones, derivadas, aplicaciones de la derivada, antiderivadas e integrales definidas.',
+  lessons: [
+    {
+      id: 'mate-u4-l1',
+      subject: 'matematicas',
+      order: 16,
+      title: 'Límites algebraicos e indeterminaciones',
+      subtitle:
+        'Resuelve 0/0 con factorización y compara grados en límites al infinito.',
+      unit: 'Unidad 4 · Cálculo Diferencial e Integral',
+      minutes: 18,
+      xp: 90,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Evaluar límites por sustitución directa cuando no hay indeterminación.',
+        'Resolver indeterminaciones 0/0 mediante factorización.',
+        'Calcular límites al infinito comparando los grados de numerador y denominador.',
+      ],
+      concept: {
+        title: 'Cuando sustituir no basta',
+        body: 'Para calcular un límite, primero intenta la sustitución directa. Si aparece 0/0, factoriza y cancela el factor que provoca la indeterminación. En límites al infinito, compara los grados: si el numerador tiene menor grado, el límite es 0; si los grados son iguales, es el cociente de los coeficientes principales; si el numerador tiene mayor grado, el límite es infinito.',
+        examples: [
+          {
+            tex: String.raw`\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4`,
+            caption: 'El factor (x−2) se cancela después de factorizar la diferencia de cuadrados.',
+          },
+          {
+            tex: String.raw`\lim_{x\to\infty}\frac{3x^2+2x}{x^2-1}=\frac{3}{1}=3`,
+            caption: 'Los grados son iguales; se comparan los coeficientes principales.',
+          },
+        ],
+      },
+      guided: [
+        guided(
+          'u4l1-g1',
+          'Paso 1 · Resuelve una indeterminación',
+          String.raw`¿Cuál es el valor de $\lim_{x\to3}\frac{x^2-9}{x-3}$?`,
+          ['6', '0', '3', 'Infinito'],
+          0,
+          [
+            '¡Correcto! x²−9 = (x−3)(x+3); al cancelar queda x+3, y en x=3 vale 6.',
+            '0 es el resultado de sustituir sin resolver la indeterminación; hay que factorizar.',
+            '3 es el valor al que tiende x, no el límite.',
+            'La indeterminación se elimina al cancelar el factor común; el límite es finito.',
+          ],
+        ),
+        guided(
+          'u4l1-g2',
+          'Paso 2 · Compara grados al infinito',
+          String.raw`¿Cuál es el valor de $\lim_{x\to\infty}\frac{4x^2-x}{2x^2+5}$?`,
+          ['2', '4', '0', 'Infinito'],
+          0,
+          [
+            '¡Correcto! Ambos grados son 2; el límite es 4/2 = 2.',
+            '4 es el coeficiente principal del numerador; falta dividir entre 2.',
+            'El límite sería 0 solo si el denominador tuviera mayor grado.',
+            'Los grados son iguales, así que el límite es finito.',
+          ],
+        ),
+        guided(
+          'u4l1-g3',
+          'Paso 3 · Factoriza y cancela',
+          String.raw`¿Cuál es el valor de $\lim_{x\to1}\frac{x^2-1}{x-1}$?`,
+          ['2', '0', '1', 'Infinito'],
+          0,
+          [
+            '¡Correcto! (x−1)(x+1)/(x−1) = x+1; en x=1 vale 2.',
+            '0/0 es la forma indeterminada inicial, no el límite.',
+            '1 es el valor de x, no el resultado del límite.',
+            'Al cancelar el factor común desaparece la división entre cero.',
+          ],
+        ),
+      ],
+      practice: [
+        {
+          id: 'u4l1-p1',
+          subject: 'matematicas',
+          topic: 'Límite por factorización',
+          prompt: String.raw`Calcula $\lim_{x\to2}\frac{x^2-4}{x-2}$.`,
+          options: ['4', '0', '2', 'Infinito'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! (x−2)(x+2)/(x−2) = x+2; en x=2 vale 4.',
+            '0/0 es la indeterminación, no el valor del límite.',
+            '2 es el valor al que tiende x; el límite es 4.',
+            'La indeterminación se resuelve cancelando el factor común.',
+          ],
+          explanation:
+            'x²−4 = (x−2)(x+2). Al cancelar x−2 queda x+2, que en x=2 vale 4.',
+        },
+        {
+          id: 'u4l1-p2',
+          subject: 'matematicas',
+          topic: 'Límite al infinito',
+          prompt: String.raw`Calcula $\lim_{x\to\infty}\frac{5x^3+2x}{x^3-4}$.`,
+          options: ['5', '0', 'Infinito', '1'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! Ambos polinomios tienen grado 3; el límite es 5/1 = 5.',
+            'El límite sería 0 si el denominador tuviera mayor grado.',
+            'Los grados son iguales, así que el límite es finito.',
+            '1 sería el límite si ambos coeficientes principales fueran iguales.',
+          ],
+          explanation:
+            'Los grados del numerador y del denominador son 3. El límite es el cociente de coeficientes principales: 5/1 = 5.',
+        },
+        {
+          id: 'u4l1-p3',
+          subject: 'matematicas',
+          topic: 'Indeterminación 0/0',
+          prompt: String.raw`Calcula $\lim_{x\to3}\frac{x^2-5x+6}{x-3}$.`,
+          options: ['1', '0', '3', 'Infinito'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! x²−5x+6 = (x−2)(x−3); al cancelar queda x−2, que en x=3 vale 1.',
+            '0/0 es la forma indeterminada inicial; hay que factorizar.',
+            '3 es el valor de x, no el límite.',
+            'El factor común se cancela y el límite es finito.',
+          ],
+          explanation:
+            'x²−5x+6 = (x−2)(x−3). Al cancelar x−3 queda x−2; en x=3 el valor es 1.',
+        },
+      ],
+      challenge: challenge(
+        'mate-u4-l1-r1',
+        'Límite al infinito · Trampa UNAM',
+        String.raw`¿Cuál es el valor de $\lim_{x\to\infty}\frac{2x^2+3x}{4x^2-1}$?`,
+        [String.raw`$\frac{1}{2}$`, '2', '0', 'Infinito'],
+        0,
+        [
+          '¡Correcto! Ambos grados son 2; el límite es 2/4 = 1/2.',
+          '2 es el coeficiente principal del numerador; falta dividir entre 4.',
+          '0 solo ocurriría si el denominador tuviera mayor grado.',
+          'Los grados son iguales, así que el límite es un número finito.',
+        ],
+        'Los grados son iguales, por lo que el límite es el cociente de coeficientes principales: 2/4 = 1/2.',
+        'Trampa UNAM: no basta ver el primer coeficiente; cuando los grados coinciden, divide el coeficiente del numerador entre el del denominador.',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'mate-u4-l1-s1',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Factorización en límites',
+          instruction:
+            'Toca la factorización que elimina la indeterminación y el valor del límite.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa expresión no muestra la cancelación del factor que provoca el 0/0 ni el resultado final.',
+          successExplanation:
+            '¡Correcto! x²−4 se factoriza como (x−2)(x+2). Al cancelar x−2 queda x+2, y en x=2 el límite es 4.',
+          tokens: [
+            t('t1', 'En'),
+            t('t2', 'lim x→2 (x² − 4)/(x − 2), al sustituir se obtiene 0/0;'),
+            t('t3', 'se'),
+            t('t4', 'factoriza'),
+            t('t5', 'como'),
+            t('t6', '(x − 2)(x + 2)/(x − 2)', true),
+            t('t7', 'y'),
+            t('t8', 'el'),
+            t('t9', 'límite'),
+            t('t10', 'es'),
+            t('t11', '4', true),
+            t('t12', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'mate-u4-l1-s2',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Comportamiento al infinito',
+          instruction:
+            'Clasifica cada límite al infinito según su resultado.',
+          successExplanation:
+            '¡Excelente! Si el denominador tiene mayor grado, el límite es 0; si los grados son iguales, es el cociente de coeficientes; si el numerador tiene mayor grado, el límite es infinito.',
+          buckets: [
+            { id: 'b1', title: 'Límite 0', subtitle: 'Denominador de mayor grado' },
+            {
+              id: 'b2',
+              title: 'Finito distinto de 0',
+              subtitle: 'Grados iguales',
+            },
+            { id: 'b3', title: 'Límite infinito', subtitle: 'Numerador de mayor grado' },
+          ],
+          items: [
+            item(
+              'i1',
+              '(2x+1)/(x²+3)',
+              'b1',
+              'El denominador tiene grado 2 y el numerador grado 1; el límite es 0.',
+            ),
+            item(
+              'i2',
+              '(3x²+1)/(x²−4)',
+              'b2',
+              'Ambos grados son 2; el límite es 3/1 = 3.',
+            ),
+            item(
+              'i3',
+              '(x³+1)/(x²+1)',
+              'b3',
+              'El numerador tiene mayor grado; el límite crece sin cota.',
+            ),
+            item(
+              'i4',
+              '5x/(2x+7)',
+              'b2',
+              'Ambos grados son 1; el límite es 5/2.',
+            ),
+            item(
+              'i5',
+              '(4x²−1)/(x³+2)',
+              'b1',
+              'El denominador tiene mayor grado; el límite es 0.',
+            ),
+            item(
+              'i6',
+              '(x²+3x)/(x−1)',
+              'b3',
+              'El numerador tiene grado 2 y el denominador grado 1; el límite es infinito.',
+            ),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'mate-u4-l1-s3',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Coeficientes principales',
+          instruction: 'Toca los dos coeficientes que se comparan.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa expresión no es uno de los términos principales de mayor grado. Busca los coeficientes de x² en numerador y denominador.',
+          successExplanation:
+            '¡Correcto! En (3x² + 2x)/(x² − 1), ambos grados son 2. El límite es 3/1 = 3.',
+          tokens: [
+            t('t1', 'Para'),
+            t('t2', 'lim x→∞ (3x² + 2x)/(x² − 1), se comparan los grados: ambos son 2,'),
+            t('t3', 'así'),
+            t('t4', 'que'),
+            t('t5', 'el'),
+            t('t6', 'límite'),
+            t('t7', 'es'),
+            t('t8', '3x²', true),
+            t('t9', '/'),
+            t('t10', 'x²', true),
+            t('t11', '='),
+            t('t12', '3/1'),
+            t('t13', '='),
+            t('t14', '3.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'mate-u4-l1-s4',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Método para límites',
+          instruction:
+            'Clasifica cada límite según el método más directo para resolverlo.',
+          successExplanation:
+            '¡Bien! La sustitución directa funciona cuando no hay indeterminación; la factorización elimina 0/0; el grado dominante resuelve límites al infinito.',
+          buckets: [
+            { id: 'b1', title: 'Sustitución directa', subtitle: 'Sin indeterminación' },
+            { id: 'b2', title: 'Factorización', subtitle: 'Elimina 0/0' },
+            { id: 'b3', title: 'Grado dominante', subtitle: 'Límite al infinito' },
+          ],
+          items: [
+            item(
+              'i1',
+              'lim x→2 (x+3)',
+              'b1',
+              'Al sustituir x=2 se obtiene 5 directamente.',
+            ),
+            item(
+              'i2',
+              'lim x→3 (x²−9)/(x−3)',
+              'b2',
+              'Produce 0/0; se factoriza y se cancela x−3.',
+            ),
+            item(
+              'i3',
+              'lim x→∞ (3x²+1)/(x²−4)',
+              'b3',
+              'Se comparan los grados de los polinomios.',
+            ),
+            item(
+              'i4',
+              'lim x→1 (x²−1)/(x−1)',
+              'b2',
+              'Produce 0/0; se factoriza como (x−1)(x+1).',
+            ),
+            item(
+              'i5',
+              'lim x→∞ (2x+5)/(x²+1)',
+              'b3',
+              'El denominador tiene mayor grado; el límite es 0.',
+            ),
+            item(
+              'i6',
+              'lim x→4 (2x−1)',
+              'b1',
+              'La sustitución directa da 7.',
+            ),
+          ],
+        }),
+      ],
+    },
+    {
+      id: 'mate-u4-l2',
+      subject: 'matematicas',
+      order: 17,
+      title: 'La Derivada y sus aplicaciones',
+      subtitle:
+        'Aplica reglas de derivación y usa la derivada para hallar tangentes y puntos críticos.',
+      unit: 'Unidad 4 · Cálculo Diferencial e Integral',
+      minutes: 19,
+      xp: 95,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Derivar potencias con la regla de la potencia.',
+        'Aplicar la regla de la cadena en funciones compuestas.',
+        'Interpretar la derivada como pendiente y localizar puntos críticos.',
+      ],
+      concept: {
+        title: 'La derivada mide cambio',
+        body: 'La regla de la potencia establece que (x^n)′ = n x^(n−1). La regla de la cadena permite derivar funciones compuestas: (u^n)′ = n u^(n−1) u′. También se usan (sen x)′ = cos x, (cos x)′ = −sen x y (e^x)′ = e^x. La derivada en un punto es la pendiente de la recta tangente; los puntos críticos cumplen f′(x) = 0 o no existe la derivada.',
+        examples: [
+          {
+            tex: String.raw`f(x)=x^3-3x^2+1\;\Rightarrow\;f'(x)=3x^2-6x`,
+            caption: 'Cada término se deriva con la regla de la potencia.',
+          },
+          {
+            tex: String.raw`f(x)=(2x+1)^3\;\Rightarrow\;f'(x)=3(2x+1)^2\cdot2=6(2x+1)^2`,
+            caption: 'La regla de la cadena multiplica por la derivada interna.',
+          },
+        ],
+      },
+      guided: [
+        guided(
+          'u4l2-g1',
+          'Paso 1 · Regla de la potencia',
+          String.raw`¿Cuál es la derivada de $f(x)=x^4$?`,
+          [
+            String.raw`$4x^3$`,
+            String.raw`$x^3$`,
+            String.raw`$4x^4$`,
+            String.raw`$x^5/5$`,
+          ],
+          0,
+          [
+            '¡Correcto! Se baja el exponente y se reduce en 1: 4x³.',
+            'Olvidaste multiplicar por el exponente original.',
+            'El exponente debe reducirse en 1; además no se conserva el 4 como exponente.',
+            'Esa es una antiderivada, no la derivada.',
+          ],
+        ),
+        guided(
+          'u4l2-g2',
+          'Paso 2 · Regla de la cadena',
+          String.raw`¿Cuál es la derivada de $f(x)=(3x+2)^2$?`,
+          [
+            String.raw`$6(3x+2)$`,
+            String.raw`$2(3x+2)$`,
+            String.raw`$3(3x+2)$`,
+            String.raw`$6(3x+2)^2$`,
+          ],
+          0,
+          [
+            '¡Correcto! 2(3x+2)·3 = 6(3x+2).',
+            'Falta multiplicar por la derivada interna, que es 3.',
+            'Multiplicaste por 3 pero olvidaste el 2 del exponente.',
+            'El exponente debe bajar a 1; no se conserva el cuadrado.',
+          ],
+        ),
+        guided(
+          'u4l2-g3',
+          'Paso 3 · Punto crítico',
+          String.raw`¿En qué valor de $x$ tiene un punto crítico $f(x)=x^2-6x+5$?`,
+          ['3', '−3', '6', '0'],
+          0,
+          [
+            '¡Correcto! f′(x)=2x−6; al igualar a cero, x=3.',
+            'El signo es incorrecto: 2x−6=0 da x=3.',
+            '6 es el coeficiente del término lineal; al despejar se divide entre 2.',
+            '0 no anula 2x−6.',
+          ],
+        ),
+      ],
+      practice: [
+        {
+          id: 'u4l2-p1',
+          subject: 'matematicas',
+          topic: 'Regla de la potencia',
+          prompt: String.raw`¿Cuál es la derivada de $f(x)=5x^3-2x$?`,
+          options: [
+            String.raw`$15x^2-2$`,
+            String.raw`$5x^2-2$`,
+            String.raw`$15x^2+2$`,
+            String.raw`$15x-2$`,
+          ],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! (5x³)′ = 15x² y (−2x)′ = −2.',
+            'No multiplicaste el 5 por el exponente 3.',
+            'La derivada de −2x es −2, no +2.',
+            'El exponente de x² debe reducirse a 2, no a 1.',
+          ],
+          explanation:
+            'Se aplica la regla de la potencia término a término: 15x² − 2.',
+        },
+        {
+          id: 'u4l2-p2',
+          subject: 'matematicas',
+          topic: 'Derivadas trigonométricas y exponenciales',
+          prompt: String.raw`¿Cuál es la derivada de $f(x)=\operatorname{sen}x+e^x$?`,
+          options: [
+            String.raw`$\cos x+e^x$`,
+            String.raw`$-\cos x+e^x$`,
+            String.raw`$\operatorname{sen}x+e^x$`,
+            String.raw`$\cos x-e^x$`,
+          ],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! (sen x)′ = cos x y (e^x)′ = e^x.',
+            'La derivada de sen x es cos x, sin signo negativo.',
+            'La derivada de sen x no es sen x; es cos x.',
+            'La derivada de e^x es e^x, no −e^x.',
+          ],
+          explanation:
+            'La derivada de sen x es cos x y la de e^x es e^x; por eso f′(x)=cos x+e^x.',
+        },
+        {
+          id: 'u4l2-p3',
+          subject: 'matematicas',
+          topic: 'Pendiente de la tangente',
+          prompt: String.raw`¿Cuál es la pendiente de la recta tangente a $f(x)=x^2+3x$ en $x=1$?`,
+          options: ['5', '4', '3', '2'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! f′(x)=2x+3; en x=1, f′(1)=5.',
+            'Evaluaste mal: 2(1)+3 = 5, no 4.',
+            '3 es el coeficiente lineal, pero falta sumar 2x en x=1.',
+            '2 es solo 2x; falta sumar 3.',
+          ],
+          explanation:
+            'La pendiente es f′(1). f′(x)=2x+3, así que f′(1)=2+3=5.',
+        },
+      ],
+      challenge: challenge(
+        'mate-u4-l2-r1',
+        'Puntos críticos · Trampa UNAM',
+        String.raw`¿En qué valores de $x$ tiene puntos críticos $f(x)=x^3-3x^2$?`,
+        ['0 y 2', '0', '2', '1 y −1'],
+        0,
+        [
+          '¡Correcto! f′(x)=3x²−6x=3x(x−2); se anula en x=0 y x=2.',
+          'Falta la segunda solución de 3x(x−2)=0.',
+          'Falta la solución x=0 del factor 3x.',
+          'Esos valores no anulan 3x²−6x.',
+        ],
+        'f′(x)=3x²−6x=3x(x−2). Al igualar a cero se obtienen x=0 y x=2.',
+        'Reactivo UNAM: factoriza la derivada; no dividas entre x sin considerar la solución x=0.',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'mate-u4-l2-s1',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Regla de la potencia',
+          instruction:
+            'Toca las dos expresiones que representan la regla de la potencia.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa expresión no muestra la regla de la potencia completa. Recuerda que el exponente baja como coeficiente y disminuye en 1.',
+          successExplanation:
+            '¡Correcto! Si f(x)=x^n, entonces f′(x)=n x^(n−1).',
+          tokens: [
+            t('t1', 'La'),
+            t('t2', 'regla'),
+            t('t3', 'de'),
+            t('t4', 'la'),
+            t('t5', 'potencia'),
+            t('t6', 'dice'),
+            t('t7', 'que'),
+            t('t8', 'si'),
+            t('t9', 'f(x) = x^n', true),
+            t('t10', ','),
+            t('t11', 'entonces'),
+            t('t12', "f'(x) = n x^(n−1)", true),
+            t('t13', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'mate-u4-l2-s2',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Reglas de derivación',
+          instruction:
+            'Clasifica cada derivada según la regla que se aplicó.',
+          successExplanation:
+            '¡Excelente! La potencia se usa en monomios, la cadena en composiciones, y las reglas trigonométricas y exponenciales tienen derivadas específicas.',
+          buckets: [
+            { id: 'b1', title: 'Regla de la potencia', subtitle: 'x^n' },
+            { id: 'b2', title: 'Regla de la cadena', subtitle: 'Función compuesta' },
+            { id: 'b3', title: 'Derivada trigonométrica', subtitle: 'sen o cos' },
+            { id: 'b4', title: 'Derivada exponencial', subtitle: 'e^x' },
+          ],
+          items: [
+            item(
+              'i1',
+              'f(x)=x^5 → 5x^4',
+              'b1',
+              'Se aplica directamente la regla de la potencia.',
+            ),
+            item(
+              'i2',
+              'f(x)=(2x+1)^3 → 6(2x+1)^2',
+              'b2',
+              'Se deriva la potencia y se multiplica por la derivada interna 2.',
+            ),
+            item(
+              'i3',
+              'f(x)=sen x → cos x',
+              'b3',
+              'Es la derivada básica del seno.',
+            ),
+            item(
+              'i4',
+              'f(x)=e^x → e^x',
+              'b4',
+              'La función exponencial natural es su propia derivada.',
+            ),
+            item(
+              'i5',
+              'f(x)=√x → 1/(2√x)',
+              'b1',
+              'Es la regla de la potencia con exponente 1/2.',
+            ),
+            item(
+              'i6',
+              'f(x)=cos x → −sen x',
+              'b3',
+              'La derivada del coseno es menos seno.',
+            ),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'mate-u4-l2-s3',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Puntos críticos',
+          instruction:
+            'Toca las dos condiciones que pueden definir un punto crítico.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa idea no define por sí sola un punto crítico. Un punto crítico requiere derivada cero o derivada inexistente.',
+          successExplanation:
+            '¡Correcto! La derivada da la pendiente de la tangente; en un punto crítico f′(x)=0 o la derivada no existe.',
+          tokens: [
+            t('t1', 'La'),
+            t('t2', 'derivada'),
+            t('t3', "f'(x)"),
+            t('t4', 'da'),
+            t('t5', 'la'),
+            t('t6', 'pendiente'),
+            t('t7', 'de'),
+            t('t8', 'la'),
+            t('t9', 'recta'),
+            t('t10', 'tangente.'),
+            t('t11', 'En'),
+            t('t12', 'un'),
+            t('t13', 'punto'),
+            t('t14', 'crítico,'),
+            t('t15', "f'(x) = 0", true),
+            t('t16', 'o'),
+            t('t17', 'la derivada no existe', true),
+            t('t18', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'mate-u4-l2-s4',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Derivadas correctas y errores',
+          instruction:
+            'Clasifica cada derivada según sea correcta o contenga un error típico.',
+          successExplanation:
+            '¡Bien! Revisa con cuidado los signos y la regla de la cadena: los errores más comunes son olvidar el exponente interno o cambiar el signo de la derivada del coseno.',
+          buckets: [
+            { id: 'b1', title: 'Derivada correcta', subtitle: 'Aplicación adecuada' },
+            { id: 'b2', title: 'Error típico', subtitle: 'Regla mal aplicada' },
+          ],
+          items: [
+            item('i1', "(x³)' = 3x²", 'b1', 'La regla de la potencia está bien aplicada.'),
+            item('i2', "(x³)' = x²", 'b2', 'Falta multiplicar por el exponente 3.'),
+            item('i3', "(sen x)' = cos x", 'b1', 'Es la derivada correcta del seno.'),
+            item('i4', "(cos x)' = sen x", 'b2', 'La derivada del coseno es −sen x.'),
+            item('i5', "(e^x)' = e^x", 'b1', 'La exponencial natural se reproduce.'),
+            item(
+              'i6',
+              "((2x+1)²)' = 4(2x+1)",
+              'b1',
+              'Se aplica la cadena: 2(2x+1)·2 = 4(2x+1).',
+            ),
+          ],
+        }),
+      ],
+    },
+    {
+      id: 'mate-u4-l3',
+      subject: 'matematicas',
+      order: 18,
+      title: 'La Integral indefinida y definida',
+      subtitle:
+        'Antideriva potencias, aplica sustitución y calcula áreas con la integral definida.',
+      unit: 'Unidad 4 · Cálculo Diferencial e Integral',
+      minutes: 19,
+      xp: 95,
+      free: false,
+      visual: 'concept',
+      objectives: [
+        'Calcular antiderivadas con la regla de la potencia.',
+        'Aplicar sustitución simple en integrales compuestas.',
+        'Evaluar integrales definidas y relacionarlas con el área bajo la curva.',
+      ],
+      concept: {
+        title: 'La integral deshace la derivada',
+        body: 'La integral indefinida de x^n es x^(n+1)/(n+1) + C, para n ≠ −1. La constante C representa toda la familia de antiderivadas. En una integral definida se aplica el teorema fundamental del cálculo: ∫ de a a b de f(x) dx = F(b) − F(a). Si hay una función interna, la sustitución u permite convertir la integral en una potencia simple.',
+        examples: [
+          {
+            tex: String.raw`\int x^3\,dx=\frac{x^4}{4}+C`,
+            caption: 'Se aumenta el exponente en 1 y se divide entre el nuevo exponente.',
+          },
+          {
+            tex: String.raw`\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac{8}{3}`,
+            caption: 'La integral definida evalúa la antiderivada en los límites.',
+          },
+        ],
+      },
+      guided: [
+        guided(
+          'u4l3-g1',
+          'Paso 1 · Antiderivada de una potencia',
+          String.raw`¿Cuál es $\int x^5\,dx$?`,
+          [
+            String.raw`$\frac{x^6}{6}+C$`,
+            String.raw`$5x^4+C$`,
+            String.raw`$\frac{x^4}{4}+C$`,
+            String.raw`$x^6+C$`,
+          ],
+          0,
+          [
+            '¡Correcto! Se suma 1 al exponente y se divide entre 6.',
+            'Eso es una derivada, no una antiderivada.',
+            'Restaste el exponente en lugar de aumentarlo.',
+            'Falta dividir entre el nuevo exponente 6.',
+          ],
+        ),
+        guided(
+          'u4l3-g2',
+          'Paso 2 · Sustitución simple',
+          String.raw`¿Cuál es $\int(3x+1)^2\,dx$?`,
+          [
+            String.raw`$\frac{(3x+1)^3}{9}+C$`,
+            String.raw`$\frac{(3x+1)^3}{3}+C$`,
+            String.raw`$3(3x+1)^3+C$`,
+            String.raw`$\frac{(3x+1)^2}{2}+C$`,
+          ],
+          0,
+          [
+            '¡Correcto! Con u=3x+1, du=3dx; la integral es (1/3)·u³/3 = u³/9.',
+            'Olvidaste dividir entre la derivada interna 3.',
+            'Multiplicaste por 3 en lugar de dividir entre 3.',
+            'El exponente debe aumentar a 3, no quedarse en 2.',
+          ],
+        ),
+        guided(
+          'u4l3-g3',
+          'Paso 3 · Integral definida',
+          String.raw`¿Cuál es el valor de $\int_0^1 2x\,dx$?`,
+          ['1', '2', '0', '1/2'],
+          0,
+          [
+            '¡Correcto! La antiderivada es x²; evaluando: 1²−0²=1.',
+            '2 es el integrando en x=1, no el área.',
+            'El área no es cero; la función es positiva en el intervalo.',
+            'La evaluación en los límites da 1, no 1/2.',
+          ],
+        ),
+      ],
+      practice: [
+        {
+          id: 'u4l3-p1',
+          subject: 'matematicas',
+          topic: 'Integral indefinida',
+          prompt: String.raw`¿Cuál es $\int x^4\,dx$?`,
+          options: [
+            String.raw`$\frac{x^5}{5}+C$`,
+            String.raw`$4x^3+C$`,
+            String.raw`$\frac{x^3}{3}+C$`,
+            String.raw`$x^5+C$`,
+          ],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! Se aumenta el exponente a 5 y se divide entre 5.',
+            'Eso es la derivada de x⁴, no su integral.',
+            'Disminuiste el exponente; en la integral debe aumentar.',
+            'Falta dividir entre el nuevo exponente 5.',
+          ],
+          explanation:
+            '∫x⁴ dx = x⁵/5 + C, porque la derivada de x⁵/5 es x⁴.',
+        },
+        {
+          id: 'u4l3-p2',
+          subject: 'matematicas',
+          topic: 'Sustitución simple',
+          prompt: String.raw`¿Cuál es $\int(2x+3)^3\,dx$?`,
+          options: [
+            String.raw`$\frac{(2x+3)^4}{8}+C$`,
+            String.raw`$\frac{(2x+3)^4}{4}+C$`,
+            String.raw`$2(2x+3)^4+C$`,
+            String.raw`$\frac{(2x+3)^3}{3}+C$`,
+          ],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! u=2x+3, du=2dx; la integral es (2x+3)⁴/(4·2) = (2x+3)⁴/8.',
+            'Olvidaste dividir entre la derivada interna 2.',
+            'Multiplicaste por 2 en lugar de dividir entre 2.',
+            'El exponente debe aumentar a 4, no quedarse en 3.',
+          ],
+          explanation:
+            'Con u=2x+3 y du=2dx, ∫u³·(du/2) = u⁴/8 + C.',
+        },
+        {
+          id: 'u4l3-p3',
+          subject: 'matematicas',
+          topic: 'Integral definida',
+          prompt: String.raw`Calcula $\int_1^3 2x\,dx$.`,
+          options: ['8', '4', '9', '6'],
+          correctIndex: 0,
+          optionFeedback: [
+            '¡Correcto! La antiderivada es x²; 3²−1²=9−1=8.',
+            '4 es la diferencia de los límites, no la evaluación de x².',
+            '9 es el valor de x² en el límite superior; falta restar 1.',
+            '6 sería el resultado de evaluar x en lugar de x².',
+          ],
+          explanation:
+            '∫₁³ 2x dx = [x²]₁³ = 9 − 1 = 8.',
+        },
+      ],
+      challenge: challenge(
+        'mate-u4-l3-r1',
+        'Área bajo la curva · Trampa UNAM',
+        String.raw`Calcula $\int_0^2 (x+1)\,dx$.`,
+        ['4', '6', '2', '8'],
+        0,
+        [
+          '¡Correcto! [x²/2 + x]₀² = (2+2) − 0 = 4.',
+          '6 podría salir de evaluar mal la antiderivada; el resultado correcto es 4.',
+          '2 es solo x²/2 en el límite superior; falta sumar x.',
+          '8 duplica el área; revisa la evaluación de la antiderivada.',
+        ],
+        'La antiderivada es x²/2 + x. Al evaluar de 0 a 2: (4/2 + 2) − 0 = 4.',
+        'Trampa UNAM: no olvides sumar el término x al integrar (x+1); la integral de 1 es x.',
+      ),
+      screens: [
+        textScreen({
+          type: 'text-highlighter',
+          id: 'mate-u4-l3-s1',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Regla de la integral',
+          instruction:
+            'Toca las dos partes que deben incluirse en la antiderivada.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa parte no pertenece a la antiderivada completa. Debes aumentar el exponente, dividir entre el nuevo exponente y agregar C.',
+          successExplanation:
+            '¡Correcto! La integral indefinida de x^n es x^(n+1)/(n+1) + C, para n ≠ −1.',
+          tokens: [
+            t('t1', 'La'),
+            t('t2', 'integral'),
+            t('t3', 'indefinida'),
+            t('t4', 'de'),
+            t('t5', 'x^n'),
+            t('t6', 'es'),
+            t('t7', 'x^(n+1)/(n+1)', true),
+            t('t8', '+'),
+            t('t9', 'C', true),
+            t('t10', ', para n ≠ −1.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'mate-u4-l3-s2',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Integral definida e indefinida',
+          instruction:
+            'Clasifica cada integral según sea indefinida o definida.',
+          successExplanation:
+            '¡Excelente! La integral indefinida incluye la constante C y representa una familia de funciones; la definida tiene límites y produce un número.',
+          buckets: [
+            { id: 'b1', title: 'Integral indefinida', subtitle: 'Sin límites, + C' },
+            { id: 'b2', title: 'Integral definida', subtitle: 'Con límites, un número' },
+          ],
+          items: [
+            item('i1', '∫x² dx', 'b1', 'No tiene límites de integración.'),
+            item('i2', '∫₀¹ x² dx', 'b2', 'Tiene límites y produce un valor numérico.'),
+            item('i3', '∫(2x+1) dx', 'b1', 'Es una familia de antiderivadas.'),
+            item('i4', '∫₁³ (x+1) dx', 'b2', 'Tiene límites de integración.'),
+            item('i5', '∫sen x dx', 'b1', 'No tiene límites; requiere + C.'),
+            item('i6', '∫₀^π sen x dx', 'b2', 'Es una integral definida.'),
+          ],
+        }),
+        textScreen({
+          type: 'text-highlighter',
+          id: 'mate-u4-l3-s3',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Evaluación de una integral',
+          instruction: 'Toca la antiderivada y el valor evaluado.',
+          selectionMode: 'multiple',
+          defaultWrongFeedback:
+            'Esa expresión no es la antiderivada de x² ni el resultado de evaluarla entre 0 y 2.',
+          successExplanation:
+            '¡Correcto! La antiderivada de x² es x³/3. Al evaluar de 0 a 2 se obtiene 8/3.',
+          tokens: [
+            t('t1', 'Para'),
+            t('t2', 'calcular'),
+            t('t3', '∫₀² x² dx'),
+            t('t4', 'se'),
+            t('t5', 'aplica'),
+            t('t6', 'la'),
+            t('t7', 'regla:'),
+            t('t8', '[x³/3]₀²', true),
+            t('t9', '='),
+            t('t10', '8/3', true),
+            t('t11', '.'),
+          ],
+        }),
+        sorterScreen({
+          type: 'category-sorter',
+          id: 'mate-u4-l3-s4',
+          subject: 'matematicas',
+          contextLabel: 'Matemáticas · Método de integración',
+          instruction:
+            'Clasifica cada integral según el método más adecuado para resolverla.',
+          successExplanation:
+            '¡Bien! Las potencias simples se integran directamente; las funciones compuestas requieren sustitución; las integrales con límites se evalúan con el teorema fundamental.',
+          buckets: [
+            { id: 'b1', title: 'Integral directa', subtitle: 'Regla básica' },
+            { id: 'b2', title: 'Sustitución u', subtitle: 'Función compuesta' },
+            { id: 'b3', title: 'Integral definida', subtitle: 'Límites de integración' },
+          ],
+          items: [
+            item('i1', '∫x³ dx', 'b1', 'Se aplica directamente la regla de la potencia.'),
+            item(
+              'i2',
+              '∫(2x+1)³ dx',
+              'b2',
+              'Conviene usar u=2x+1 para simplificar la potencia.',
+            ),
+            item('i3', '∫₀¹ 2x dx', 'b3', 'Tiene límites; se evalúa la antiderivada.'),
+            item('i4', '∫e^x dx', 'b1', 'La exponencial natural se integra directamente.'),
+            item(
+              'i5',
+              '∫(3x+2)² dx',
+              'b2',
+              'La sustitución u=3x+2 simplifica la integral.',
+            ),
+            item(
+              'i6',
+              '∫₁² (x+1) dx',
+              'b3',
+              'Es definida y se evalúa entre 1 y 2.',
+            ),
+          ],
+        }),
+      ],
+    },
+  ],
+};
