@@ -215,7 +215,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
           </h2>
           <p class="mt-2 max-w-lg text-sm leading-6 text-white/70">
             {props.reason ??
-              'Todo el currículo de Matemáticas, Español, Física, Química y Biología, las demás materias y el entrenador de errores completo están incluidos en un solo pago.'}
+              'Todo el currículo de Matemáticas, Español, Física, Química, Biología e Historia de México, las demás materias y el entrenador de errores completo están incluidos en un solo pago.'}
           </p>
           <div class="mt-5 flex flex-wrap items-end gap-2">
             <span class="font-display text-4xl font-extrabold text-gold">
@@ -239,7 +239,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
                   Tu Pase de Convocatoria ya está activo
                 </p>
                 <p class="mt-1 text-xs leading-5 text-emerald-800">
-                  Tienes acceso a todo el currículo de Matemáticas, Español, Física, Química y Biología, y
+                  Tienes acceso a todo el currículo de Matemáticas, Español, Física, Química, Biología e Historia de México, y
                   a las demás materias.
                 </p>
                 <button type="button" class="btn-primary btn-sm mt-3" onClick={goToRoute}>
@@ -273,7 +273,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
             <ul class="mb-5 grid gap-2 text-xs text-slate-600 sm:grid-cols-2">
               <li class="flex items-center gap-2">
                 <IconCheck size={14} class="text-emerald-600" />
-                Lecciones de Matemáticas, Español, Física, Química y Biología
+                Lecciones de Matemáticas, Español, Física, Química, Biología e Historia de México
               </li>
               <li class="flex items-center gap-2">
                 <IconCheck size={14} class="text-emerald-600" />
@@ -557,7 +557,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
           </h2>
           <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
             Se actualizó tu plan en MongoDB. Ya puedes entrar a todo el
-            currículo de Matemáticas, Español, Física, Química y Biología, y a las demás materias de tu
+            currículo de Matemáticas, Español, Física, Química, Biología e Historia de México, y a las demás materias de tu
             ruta.
           </p>
           <div class="mx-auto mt-5 max-w-sm rounded-2xl border border-gold/25 bg-gold-50 p-4 text-left">
@@ -567,7 +567,7 @@ export default function PaywallDialog(props: PaywallDialogProps) {
             <ul class="mt-2 space-y-1.5 text-xs text-slate-700">
               <li class="flex items-center gap-2">
                 <IconCheck size={13} class="text-emerald-600" />
-                Lecciones de Matemáticas, Español, Física, Química y Biología
+                Lecciones de Matemáticas, Español, Física, Química, Biología e Historia de México
               </li>
               <li class="flex items-center gap-2">
                 <IconCheck size={13} class="text-emerald-600" />
