@@ -13,6 +13,10 @@ import { FISICA_LESSONS, FISICA_UNITS } from './subjects/fisica';
 import { QUIMICA_LESSONS, QUIMICA_UNITS } from './subjects/quimica';
 import { BIOLOGIA_LESSONS, BIOLOGIA_UNITS } from './subjects/biologia';
 import { HISTORIA_MEXICO_LESSONS, HISTORIA_MEXICO_UNITS } from './subjects/historia-mexico';
+import {
+  HISTORIA_UNIVERSAL_LESSONS,
+  HISTORIA_UNIVERSAL_UNITS,
+} from './subjects/historia-universal';
 
 /**
  * Las seis lecciones originales de Matemáticas conservan su arreglo para no
@@ -79,6 +83,12 @@ const HISTORIA_MEXICO_SUBJECT: CurriculumSubject = {
   lessons: HISTORIA_MEXICO_LESSONS,
 };
 
+const HISTORIA_UNIVERSAL_SUBJECT: CurriculumSubject = {
+  id: 'historia-universal',
+  units: HISTORIA_UNIVERSAL_UNITS,
+  lessons: HISTORIA_UNIVERSAL_LESSONS,
+};
+
 export const CURRICULUM: CurriculumSubject[] = [
   MATH_SUBJECT,
   ESPANOL_SUBJECT,
@@ -86,6 +96,7 @@ export const CURRICULUM: CurriculumSubject[] = [
   QUIMICA_SUBJECT,
   BIOLOGIA_SUBJECT,
   HISTORIA_MEXICO_SUBJECT,
+  HISTORIA_UNIVERSAL_SUBJECT,
 ];
 
 export const ALL_LESSONS: CurriculumLesson[] = CURRICULUM.flatMap(

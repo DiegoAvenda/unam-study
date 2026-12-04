@@ -107,6 +107,8 @@ function Dashboard(props: { user: PublicUser }) {
   const biologiaUnits = createMemo(() => getSubjectUnits('biologia'));
   const historiaMexicoLessons = createMemo(() => getSubjectLessons('historia-mexico'));
   const historiaMexicoUnits = createMemo(() => getSubjectUnits('historia-mexico'));
+  const historiaUniversalLessons = createMemo(() => getSubjectLessons('historia-universal'));
+  const historiaUniversalUnits = createMemo(() => getSubjectUnits('historia-universal'));
 
   const mathDone = createMemo(
     () => mathLessons().filter((lesson) => completed().has(lesson.id)).length,
@@ -125,6 +127,9 @@ function Dashboard(props: { user: PublicUser }) {
   );
   const historiaMexicoDone = createMemo(
     () => historiaMexicoLessons().filter((lesson) => completed().has(lesson.id)).length,
+  );
+  const historiaUniversalDone = createMemo(
+    () => historiaUniversalLessons().filter((lesson) => completed().has(lesson.id)).length,
   );
 
   function openLesson(lesson: CurriculumLesson) {
@@ -787,11 +792,80 @@ function Dashboard(props: { user: PublicUser }) {
         </div>
       </section>
 
+      <section id="unidad-historia-universal" class="mt-10 scroll-mt-24">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="section-eyebrow">
+              <IconGraduation size={13} /> Currículo de Historia Universal
+            </p>
+            <h2 class="font-display text-xl font-bold text-navy">
+              Historia Universal: {historiaUniversalLessons().length} lecciones
+            </h2>
+            <p class="text-xs text-slate-500">
+              La lección 1.1 es gratis. De la 1.2 a la Unidad 9 se desbloquea
+              con el Pase de Convocatoria.
+            </p>
+          </div>
+          <span class="badge-gold">
+            {historiaUniversalDone()} de {historiaUniversalLessons().length} completadas
+          </span>
+        </div>
+
+        <div class="space-y-5">
+          <For each={historiaUniversalUnits()}>
+            {(unit) => {
+              const unitDone = createMemo(
+                () =>
+                  unit.lessons.filter((lesson) => completed().has(lesson.id))
+                    .length,
+              );
+
+              return (
+                <div>
+                  <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <p class="section-eyebrow">
+                      <IconGraduation size={13} /> {unit.title}
+                    </p>
+                    <span class="text-[10px] font-semibold text-slate-400">
+                      {unitDone()} de {unit.lessons.length}
+                    </span>
+                  </div>
+                  <p class="mb-2 text-xs leading-5 text-slate-500">
+                    {unit.description}
+                  </p>
+                  <div class="space-y-2">
+                    <For each={unit.lessons}>
+                      {(lesson) => {
+                        const done = createMemo(() =>
+                          completed().has(lesson.id),
+                        );
+                        const locked = createMemo(
+                          () => !lesson.free && !isPaid() && !done(),
+                        );
+
+                        return (
+                          <LessonRow
+                            lesson={lesson}
+                            done={done()}
+                            locked={locked()}
+                            onOpen={() => openLesson(lesson)}
+                          />
+                        );
+                      }}
+                    </For>
+                  </div>
+                </div>
+              );
+            }}
+          </For>
+        </div>
+      </section>
+
       <Show when={!isPaid()}>
         <div class="mt-5 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p class="text-sm font-bold text-navy">
-              Desbloquea Matemáticas, Español, Física, Química, Biología, Historia de México y todas las materias
+              Desbloquea Matemáticas, Español, Física, Química, Biología, Historia de México, Historia Universal y todas las materias
             </p>
             <p class="mt-0.5 text-xs leading-5 text-slate-600">
               Pase de Convocatoria UNAM por {formatMXN(699)} MXN, pago único
@@ -812,7 +886,7 @@ function Dashboard(props: { user: PublicUser }) {
         open={paywallOpen()}
         onClose={() => setPaywallOpen(false)}
         onUnlocked={() => setPaywallOpen(false)}
-        reason="Con el Pase de Convocatoria desbloqueas todo el currículo de Matemáticas, Español, Física, Química, Biología, Historia de México, las demás materias del examen y el entrenador de errores completo."
+        reason="Con el Pase de Convocatoria desbloqueas todo el currículo de Matemáticas, Español, Física, Química, Biología, Historia de México, Historia Universal, las demás materias del examen y el entrenador de errores completo."
       />
     </main>
   );
